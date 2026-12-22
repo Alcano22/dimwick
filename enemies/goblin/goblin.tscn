@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://op56m62d1gat"]
+
+[ext_resource type="Script" uid="uid://bx7j3cj0kqs37" path="res://enemies/goblin/goblin.gd" id="1_r03s4"]
+[ext_resource type="Texture2D" uid="uid://lmshesmku7qs" path="res://dungeon_tileset/frames/goblin_idle_anim_f0.png" id="2_b2r11"]
+[ext_resource type="Script" uid="uid://by5y6f2t60w1k" path="res://shared/health.gd" id="2_nqqj1"]
+[ext_resource type="Texture2D" uid="uid://do2ixew781wi2" path="res://dungeon_tileset/frames/goblin_idle_anim_f1.png" id="3_mtti1"]
+[ext_resource type="Texture2D" uid="uid://dxlgp2xslcuso" path="res://dungeon_tileset/frames/goblin_idle_anim_f2.png" id="4_ml4r0"]
+[ext_resource type="Texture2D" uid="uid://dsqk34mwncx58" path="res://dungeon_tileset/frames/goblin_idle_anim_f3.png" id="5_dpup7"]
+[ext_resource type="Texture2D" uid="uid://bjpl1gcdv5uti" path="res://dungeon_tileset/frames/goblin_run_anim_f0.png" id="6_yog07"]
+[ext_resource type="Texture2D" uid="uid://dyh6p2d8amfhi" path="res://dungeon_tileset/frames/goblin_run_anim_f1.png" id="7_yp0bf"]
+[ext_resource type="Texture2D" uid="uid://do2qo0nkdccrg" path="res://dungeon_tileset/frames/goblin_run_anim_f2.png" id="8_a1dmc"]
+[ext_resource type="Texture2D" uid="uid://df5q3feqipcw4" path="res://dungeon_tileset/frames/goblin_run_anim_f3.png" id="9_2fgol"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
+radius = 5.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yxi8i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_b2r11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mtti1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ml4r0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dpup7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_yog07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yp0bf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a1dmc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2fgol")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[node name="Goblin" type="CharacterBody2D" unique_id=71593706]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_r03s4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=199469065]
+shape = SubResource("CircleShape2D_mu6ec")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009881706]
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_yxi8i")
+animation = &"run"
+
+[node name="Health" type="Node" parent="." unique_id=7262013]
+script = ExtResource("2_nqqj1")
+metadata/_custom_type_script = "uid://by5y6f2t60w1k"

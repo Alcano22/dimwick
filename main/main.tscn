@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bpi03b4mqh7h0" path="res://main/main.gd" id="1_xwkvk"]
 [ext_resource type="Script" uid="uid://bu48fmkw6dd40" path="res://dungeon/dungeon.gd" id="2_c651c"]
 [ext_resource type="PackedScene" uid="uid://dudurc7x2pf0y" path="res://player/player.tscn" id="2_xwkvk"]
+[ext_resource type="PackedScene" uid="uid://op56m62d1gat" path="res://enemies/goblin/goblin.tscn" id="4_3wy1v"]
 
 [node name="Main" type="Node2D" unique_id=2042484348]
 script = ExtResource("1_xwkvk")
@@ -11,6 +12,9 @@ script = ExtResource("1_xwkvk")
 [node name="Dungeon" type="Node2D" parent="." unique_id=252787736]
 script = ExtResource("2_c651c")
 room_scene = ExtResource("1_pjrb6")
+
+[node name="Goblin" parent="." unique_id=71593706 instance=ExtResource("4_3wy1v")]
+position = Vector2(50, 40)
 
 [node name="Player" parent="." unique_id=234795936 instance=ExtResource("2_xwkvk")]
 position = Vector2(120, 72)

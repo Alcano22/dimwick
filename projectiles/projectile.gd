@@ -4,6 +4,7 @@ extends Area2D
 @export var speed: float = 160.0
 @export var max_range: float = 120.0
 @export var spin_speed: float = 360.0
+@export var damage: int = 1
 
 @onready var _sprite: Sprite2D = $Sprite2D 
 
@@ -31,5 +32,9 @@ func launch(start: Vector2, direction: Vector2) -> void:
 	_direction = direction
 	
 
-func _on_body_entered(_body: Node2D) -> void:
+func _on_body_entered(body: Node2D) -> void:
+	var enemy: Enemy = body as Enemy
+	if enemy != null:
+		enemy.take_damage(damage, _direction)
+	
 	queue_free()
