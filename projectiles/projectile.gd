@@ -3,6 +3,9 @@ extends Area2D
 
 @export var speed: float = 160.0
 @export var max_range: float = 120.0
+@export var spin_speed: float = 360.0
+
+@onready var _sprite: Sprite2D = $Sprite2D 
 
 var _direction: Vector2 = Vector2.ZERO
 var _travelled: float = 0.0
@@ -16,10 +19,12 @@ func _physics_process(delta: float) -> void:
 	var step: float = speed * delta
 	position += _direction * step
 	_travelled += step
+
+	_sprite.rotation_degrees += spin_speed * delta
 	
 	if _travelled >= max_range:
 		queue_free()
-		
+
 
 func launch(start: Vector2, direction: Vector2) -> void:
 	position = start
