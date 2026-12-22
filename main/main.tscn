@@ -2,17 +2,21 @@
 
 [ext_resource type="PackedScene" uid="uid://dl2tyxsn2mp4r" path="res://rooms/room.tscn" id="1_pjrb6"]
 [ext_resource type="Script" uid="uid://bpi03b4mqh7h0" path="res://main/main.gd" id="1_xwkvk"]
+[ext_resource type="Script" uid="uid://bu48fmkw6dd40" path="res://dungeon/dungeon.gd" id="2_c651c"]
 [ext_resource type="PackedScene" uid="uid://dudurc7x2pf0y" path="res://player/player.tscn" id="2_xwkvk"]
 
 [node name="Main" type="Node2D" unique_id=2042484348]
 script = ExtResource("1_xwkvk")
 
-[node name="Room" parent="." unique_id=1094528987 instance=ExtResource("1_pjrb6")]
+[node name="Dungeon" type="Node2D" parent="." unique_id=252787736]
+script = ExtResource("2_c651c")
+room_scene = ExtResource("1_pjrb6")
 
 [node name="Player" parent="." unique_id=234795936 instance=ExtResource("2_xwkvk")]
 position = Vector2(120, 72)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=168455038]
 position = Vector2(120, 72)
+zoom = Vector2(0.15, 0.15)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=477120852]
