@@ -28,8 +28,3 @@ func launch(start: Vector2, direction: Vector2) -> void:
 
 func _on_body_entered(_body: Node2D) -> void:
 	queue_free()
-	
-	
-func _draw() -> void:
-	draw_circle(Vector2(0.0, -6.0), 3.0, Color.SKY_BLUE)
-	
