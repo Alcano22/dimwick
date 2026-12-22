@@ -1,6 +1,8 @@
 class_name Enemy
 extends CharacterBody2D
 
+signal died
+
 const FLASH_COLOR: Color = Color(4.0, 4.0, 4.0)
 const FLASH_DURATION: float = 0.15
 
@@ -18,7 +20,12 @@ var _target: Player
 
 func _ready() -> void:
 	_target = get_tree().get_first_node_in_group("player")
-	_health.died.connect(queue_free)
+	_health.died.connect(_on_health_died)
+	
+	
+func _on_health_died() -> void:
+	died.emit()
+	queue_free()
 	
 	
 func _physics_process(delta: float) -> void:

@@ -23,6 +23,10 @@ var _invincibility_left: float = 0.0
 
 func _ready() -> void:
 	_health.died.connect(died.emit)
+	
+	
+func get_health() -> Health:
+	return _health
 
 
 func _physics_process(delta: float) -> void:

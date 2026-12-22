@@ -26,11 +26,18 @@ const DOORWAY_TILES: Dictionary[Vector2i, Vector2i] = {
 	Vector2i.DOWN:  Vector2i(6, 2),
 	Vector2i.LEFT:  Vector2i(4, 2)
 }
+const LOCK_TILE: Vector2i = Vector2i(3, 3)
+const INNER_CELLS: Rect2i = Rect2i(1, 1, 13, 7);
+const MIN_DOOR_DISTANCE: float = 3.5
 
 @export var door_scene: PackedScene
 
 @onready var _floor: TileMapLayer = $Floor
 @onready var _walls: TileMapLayer = $Walls
+@onready var _enemies: Node2D = $Enemies
+
+var _door_directions: Array[Vector2i] = []
+var _enemies_left: int = 0
 
 
 func _ready() -> void:
@@ -49,6 +56,7 @@ func open_door(direction: Vector2i) -> void:
 	door.position = _get_door_position(direction) + Vector2(direction) * DOOR_TRIGGER_OFFSET
 	door.entered.connect(door_entered.emit)
 	add_child(door)
+	_door_directions.append(direction)
 	
 	
 func get_center() -> Vector2:
@@ -75,3 +83,52 @@ func _decorate_floor() -> void:
 			_floor.set_cell(cell, FLOOR_SOURCE_ID, SHADOW_TILES.pick_random())
 		elif randf() < CRACK_CHANCE:
 			_floor.set_cell(cell, FLOOR_SOURCE_ID, CRACKED_TILES.pick_random())
+			
+			
+func spawn_enemies(enemy_scene: PackedScene, count: int) -> void:
+	var cells: Array[Vector2i] = _get_spawn_cells()
+	cells.shuffle()
+	
+	for cell: Vector2i in cells.slice(0, count):
+		var enemy: Enemy = enemy_scene.instantiate()
+		enemy.position = _floor.map_to_local(cell)
+		enemy.process_mode = Node.PROCESS_MODE_DISABLED
+		enemy.died.connect(_on_enemy_died)
+		_enemies.add_child(enemy)
+		_enemies_left += 1
+		
+
+func activate() -> void:
+	if _enemies_left == 0:
+		return
+		
+	for direction: Vector2i in _door_directions:
+		_walls.set_cell(DOOR_CELLS[direction], FLOOR_SOURCE_ID, LOCK_TILE)
+	for enemy: Node in _enemies.get_children():
+		enemy.process_mode = Node.PROCESS_MODE_INHERIT
+		
+		
+func _on_enemy_died() -> void:
+	_enemies_left -= 1
+	if _enemies_left > 0:
+		return
+		
+	for direction: Vector2i in _door_directions:
+		_walls.erase_cell(DOOR_CELLS[direction])
+		
+		
+func _get_spawn_cells() -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for y: int in range(INNER_CELLS.position.y, INNER_CELLS.end.y):
+		for x: int in range(INNER_CELLS.position.x, INNER_CELLS.end.x):
+			var cell: Vector2i = Vector2i(x, y)
+			if _is_far_from_doors(cell):
+				cells.append(cell)
+	return cells
+	
+	
+func _is_far_from_doors(cell: Vector2i) -> bool:
+	for door_cell: Vector2i in DOOR_CELLS.values():
+		if Vector2(cell).distance_to(Vector2(door_cell)) < MIN_DOOR_DISTANCE:
+			return false
+	return true

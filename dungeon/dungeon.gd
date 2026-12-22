@@ -8,6 +8,9 @@ const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
 @export var room_scene: PackedScene
 @export var room_count: int = 10
 @export var dungeon_seed: int = 0
+@export var enemy_scene: PackedScene
+@export var min_enemies: int = 2
+@export var max_enemies: int = 4
 
 var _layout: Dictionary[Vector2i, RoomData] = {}
 var _rooms: Dictionary[Vector2i, Room] = {}
@@ -42,6 +45,9 @@ func _spawn_rooms() -> void:
 		for direction: Vector2i in DungeonGenerator.DIRECTIONS:
 			if _layout.has(data.cell + direction):
 				room.open_door(direction)
+				
+		if data.type == RoomData.Type.NORMAL:
+			room.spawn_enemies(enemy_scene, randi_range(min_enemies, max_enemies))
 				
 				
 func _on_door_entered(direction: Vector2i) -> void:

@@ -2,6 +2,7 @@ class_name Health
 extends Node
 
 signal died
+signal changed(current: int, maximum: int)
 
 @export var max_health: int = 3
 
@@ -17,5 +18,10 @@ func take_damage(amount: int) -> void:
 		return
 		
 	_current = maxi(_current - amount, 0)
+	changed.emit(_current, max_health)
 	if _current == 0:
 		died.emit()
+		
+		
+func get_current() -> int:
+	return _current
