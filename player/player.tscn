@@ -51,6 +51,17 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_q7xho"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mu6ec"]
+gradient = SubResource("Gradient_q7xho")
+width = 320
+height = 320
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="Player" type="CharacterBody2D" unique_id=234795936]
 collision_layer = 2
 motion_mode = 1
@@ -64,3 +75,9 @@ shape = SubResource("CircleShape2D_mu6ec")
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_mu6ec")
 animation = &"run"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2069104753]
+position = Vector2(0, -6)
+color = Color(1, 0.8509804, 0.627451, 1)
+energy = 0.8
+texture = SubResource("GradientTexture2D_mu6ec")
