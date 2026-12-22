@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dudurc7x2pf0y"]
+
+[ext_resource type="Script" uid="uid://c17u7v7mpdwpc" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="PackedScene" uid="uid://pdjtp8xwpmp" path="res://projectiles/projectile.tscn" id="2_8t03j"]
+[ext_resource type="Texture2D" uid="uid://d1gfn24qvq68f" path="res://dungeon_tileset/frames/wizzard_m_idle_anim_f0.png" id="2_hg6s5"]
+[ext_resource type="Texture2D" uid="uid://dvacrlq6l6qj0" path="res://dungeon_tileset/frames/wizzard_m_idle_anim_f1.png" id="3_8t03j"]
+[ext_resource type="Texture2D" uid="uid://50v6vgvm414e" path="res://dungeon_tileset/frames/wizzard_m_idle_anim_f2.png" id="4_2ieo8"]
+[ext_resource type="Texture2D" uid="uid://dat6aaf0ljvy" path="res://dungeon_tileset/frames/wizzard_m_idle_anim_f3.png" id="5_ebec5"]
+[ext_resource type="Texture2D" uid="uid://dhtmnica3ykpv" path="res://dungeon_tileset/frames/wizzard_m_run_anim_f0.png" id="6_yllr7"]
+[ext_resource type="Texture2D" uid="uid://80mdju5ldjhe" path="res://dungeon_tileset/frames/wizzard_m_run_anim_f1.png" id="7_kb6p2"]
+[ext_resource type="Texture2D" uid="uid://kflaa130f3iw" path="res://dungeon_tileset/frames/wizzard_m_run_anim_f2.png" id="8_wodsf"]
+[ext_resource type="Texture2D" uid="uid://bhl45lc1mexvt" path="res://dungeon_tileset/frames/wizzard_m_run_anim_f3.png" id="9_32hag"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
+radius = 6.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mu6ec"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hg6s5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8t03j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2ieo8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ebec5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_yllr7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kb6p2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wodsf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_32hag")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=234795936]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_oul6g")
+projectile_scene = ExtResource("2_8t03j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2132365776]
+shape = SubResource("CircleShape2D_mu6ec")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1872604589]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_mu6ec")
+animation = &"run"

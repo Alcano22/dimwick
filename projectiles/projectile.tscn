@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://pdjtp8xwpmp"]
+
+[ext_resource type="Script" uid="uid://cvk33ghc804mp" path="res://projectiles/projectile.gd" id="1_wrf7x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
+radius = 3.0
+
+[node name="Projectile" type="Area2D" unique_id=1089797636]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_wrf7x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1736776751]
+shape = SubResource("CircleShape2D_mu6ec")
