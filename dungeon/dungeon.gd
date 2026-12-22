@@ -1,6 +1,8 @@
 class_name Dungeon
 extends Node2D
 
+signal room_entered(room: Room, direction: Vector2i)
+
 const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
 
 @export var room_scene: PackedScene
@@ -9,6 +11,7 @@ const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
 
 var _layout: Dictionary[Vector2i, RoomData] = {}
 var _rooms: Dictionary[Vector2i, Room] = {}
+var _current_cell: Vector2i = Vector2i.ZERO
 
 
 func _ready() -> void:
@@ -34,7 +37,13 @@ func _spawn_rooms() -> void:
 		add_child(room)
 		room.set_type(data.type)
 		_rooms[data.cell] = room
+		room.door_entered.connect(_on_door_entered)
 		
 		for direction: Vector2i in DungeonGenerator.DIRECTIONS:
 			if _layout.has(data.cell + direction):
 				room.open_door(direction)
+				
+				
+func _on_door_entered(direction: Vector2i) -> void:
+	_current_cell += direction
+	room_entered.emit(_rooms[_current_cell], direction)
