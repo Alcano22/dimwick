@@ -17,5 +17,6 @@ position = Vector2(120, 72)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=168455038]
 position = Vector2(120, 72)
+zoom = Vector2(1.25, 1.25)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=477120852]
