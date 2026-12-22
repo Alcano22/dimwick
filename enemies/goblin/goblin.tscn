@@ -56,7 +56,7 @@ radius = 5.0
 
 [node name="Goblin" type="CharacterBody2D" unique_id=71593706]
 collision_layer = 4
-collision_mask = 5
+collision_mask = 21
 motion_mode = 1
 script = ExtResource("1_r03s4")
 

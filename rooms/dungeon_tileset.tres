@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://pi62hduu1fti" path="res://dungeon_tileset/atlas_floor-16x16.png" id="1_wtifp"]
 [ext_resource type="Texture2D" uid="uid://hedbk2jj6aoy" path="res://dungeon_tileset/atlas_walls_low-16x16.png" id="2_jaei8"]
+[ext_resource type="Texture2D" uid="uid://bppktp1m5eost" path="res://dungeon_tileset/frames/crate.png" id="3_jaei8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0qwwp"]
 texture = ExtResource("1_wtifp")
@@ -23,6 +24,7 @@ texture = ExtResource("1_wtifp")
 1:2/0 = 0
 2:2/0 = 0
 3:2/0 = 0
+3:2/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:2/0 = 0
 5:2/0 = 0
 6:2/0 = 0
@@ -149,7 +151,16 @@ texture = ExtResource("2_jaei8")
 11:3/0 = 0
 11:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 3, -8, 3, 8, -8, 8)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lqquh"]
+texture = ExtResource("3_jaei8")
+texture_region_size = Vector2i(16, 24)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
 [resource]
 physics_layer_0/collision_layer = 1
+physics_layer_1/collision_layer = 16
 sources/0 = SubResource("TileSetAtlasSource_0qwwp")
 sources/1 = SubResource("TileSetAtlasSource_2ac6j")
+sources/2 = SubResource("TileSetAtlasSource_lqquh")

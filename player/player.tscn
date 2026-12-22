@@ -65,6 +65,7 @@ fill_to = Vector2(1, 0.5)
 
 [node name="Player" type="CharacterBody2D" unique_id=234795936 groups=["player"]]
 collision_layer = 2
+collision_mask = 17
 motion_mode = 1
 script = ExtResource("1_oul6g")
 projectile_scene = ExtResource("2_8t03j")

@@ -47,6 +47,7 @@ func _spawn_rooms() -> void:
 				room.open_door(direction)
 				
 		if data.type == RoomData.Type.NORMAL:
+			room.add_random_layout()
 			room.spawn_enemies(enemy_scene, randi_range(min_enemies, max_enemies))
 				
 				

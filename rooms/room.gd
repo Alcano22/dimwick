@@ -31,6 +31,7 @@ const INNER_CELLS: Rect2i = Rect2i(1, 1, 13, 7);
 const MIN_DOOR_DISTANCE: float = 3.5
 
 @export var door_scene: PackedScene
+@export var layout_scenes: Array[PackedScene] = []
 
 @onready var _floor: TileMapLayer = $Floor
 @onready var _walls: TileMapLayer = $Walls
@@ -38,6 +39,7 @@ const MIN_DOOR_DISTANCE: float = 3.5
 
 var _door_directions: Array[Vector2i] = []
 var _enemies_left: int = 0
+var _obstacles: TileMapLayer
 
 
 func _ready() -> void:
@@ -85,6 +87,16 @@ func _decorate_floor() -> void:
 			_floor.set_cell(cell, FLOOR_SOURCE_ID, CRACKED_TILES.pick_random())
 			
 			
+func add_random_layout() -> void:
+	if layout_scenes.is_empty():
+		return
+		
+	var layout: PackedScene = layout_scenes.pick_random()
+	_obstacles = layout.instantiate()
+	add_child(_obstacles)
+	move_child(_obstacles, _enemies.get_index())
+			
+			
 func spawn_enemies(enemy_scene: PackedScene, count: int) -> void:
 	var cells: Array[Vector2i] = _get_spawn_cells()
 	cells.shuffle()
@@ -122,9 +134,13 @@ func _get_spawn_cells() -> Array[Vector2i]:
 	for y: int in range(INNER_CELLS.position.y, INNER_CELLS.end.y):
 		for x: int in range(INNER_CELLS.position.x, INNER_CELLS.end.x):
 			var cell: Vector2i = Vector2i(x, y)
-			if _is_far_from_doors(cell):
+			if _is_far_from_doors(cell) and not _is_blocked(cell):
 				cells.append(cell)
 	return cells
+	
+	
+func _is_blocked(cell: Vector2i) -> bool:
+	return _obstacles != null and _obstacles.get_cell_source_id(cell) != -1
 	
 	
 func _is_far_from_doors(cell: Vector2i) -> bool:

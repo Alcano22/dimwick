@@ -1,0 +1,7 @@
+[gd_scene format=4 uid="uid://c4ym75gfke7an"]
+
+[ext_resource type="TileSet" uid="uid://krnpd5hvix4j" path="res://rooms/dungeon_tileset.tres" id="1_pajjw"]
+
+[node name="Obstacles" type="TileMapLayer" unique_id=563474044]
+tile_map_data = PackedByteArray("AAAGAAQAAAADAAIAAAAIAAQAAAADAAIAAAAFAAMAAAADAAIAAAAGAAMAAAADAAIAAAAFAAQAAAADAAIAAAAFAAUAAAADAAIAAAAGAAUAAAADAAIAAAAHAAUAAAADAAIAAAAHAAQAAAADAAIAAAAHAAMAAAADAAIAAAAIAAMAAAADAAIAAAAIAAUAAAADAAIAAAAJAAUAAAADAAIAAAAJAAQAAAADAAIAAAAJAAMAAAADAAIAAAA=")
+tile_set = ExtResource("1_pajjw")

@@ -3,10 +3,14 @@
 [ext_resource type="TileSet" uid="uid://krnpd5hvix4j" path="res://rooms/dungeon_tileset.tres" id="1_nk0be"]
 [ext_resource type="Script" uid="uid://c4rpcwjjcpfl7" path="res://rooms/room.gd" id="1_pmtbo"]
 [ext_resource type="PackedScene" uid="uid://seejicgeeh5e" path="res://rooms/door.tscn" id="2_ya37f"]
+[ext_resource type="PackedScene" uid="uid://b47s2awlq30vn" path="res://rooms/layouts/layout_01.tscn" id="3_nacpl"]
+[ext_resource type="PackedScene" uid="uid://c4ym75gfke7an" path="res://rooms/layouts/layout_02.tscn" id="4_tvl54"]
+[ext_resource type="PackedScene" uid="uid://dmt0qefi201eh" path="res://rooms/layouts/layout_03.tscn" id="5_7ad18"]
 
 [node name="Room" type="Node2D" unique_id=1094528987]
 script = ExtResource("1_pmtbo")
 door_scene = ExtResource("2_ya37f")
+layout_scenes = Array[PackedScene]([ExtResource("3_nacpl"), ExtResource("4_tvl54"), ExtResource("5_7ad18")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=771394363]
 offset_left = -40.0
