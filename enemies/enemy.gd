@@ -7,11 +7,13 @@ const FLASH_DURATION: float = 0.15
 @export var move_speed: float = 45.0
 @export var acceleration: float = 400.0
 @export var knockback_strength: float = 120.0
+@export var contact_damage: int = 1
 
 var _target: Player
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _health: Health = $Health
+@onready var _hitbox: Area2D = $Hitbox
 
 
 func _ready() -> void:
@@ -26,6 +28,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	_update_animation(direction)
+	_deal_contact_damage()
+	
+	
+func _deal_contact_damage() -> void:
+	for body: Node2D in _hitbox.get_overlapping_bodies():
+		var player: Player = body as Player
+		if player != null:
+			player.take_damage(contact_damage, global_position.direction_to(player.global_position))
 	
 	
 func take_damage(amount: int, hit_direction: Vector2) -> void:

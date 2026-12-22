@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://prt5la2tibc"
-path="res://.godot/imported/magic_orb.png-e31eed8e1ed27fada44b821e02ffed78.ctex"
+uid="uid://r1ejtenr2r3d"
+path="res://.godot/imported/shoot_projectile.png-1d1b50f87e7334aa1574f692557282f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://projectiles/magic_orb.png"
-dest_files=["res://.godot/imported/magic_orb.png-e31eed8e1ed27fada44b821e02ffed78.ctex"]
+source_file="res://projectiles/shoot_projectile.png"
+dest_files=["res://.godot/imported/shoot_projectile.png-1d1b50f87e7334aa1574f692557282f1.ctex"]
 
 [params]
 

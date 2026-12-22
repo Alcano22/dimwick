@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://80mdju5ldjhe" path="res://dungeon_tileset/frames/wizzard_m_run_anim_f1.png" id="7_kb6p2"]
 [ext_resource type="Texture2D" uid="uid://kflaa130f3iw" path="res://dungeon_tileset/frames/wizzard_m_run_anim_f2.png" id="8_wodsf"]
 [ext_resource type="Texture2D" uid="uid://bhl45lc1mexvt" path="res://dungeon_tileset/frames/wizzard_m_run_anim_f3.png" id="9_32hag"]
+[ext_resource type="Script" uid="uid://by5y6f2t60w1k" path="res://shared/health.gd" id="11_2ieo8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
 radius = 6.0
@@ -81,3 +82,7 @@ position = Vector2(0, -6)
 color = Color(1, 0.8509804, 0.627451, 1)
 energy = 0.8
 texture = SubResource("GradientTexture2D_mu6ec")
+
+[node name="Health" type="Node" parent="." unique_id=948408458]
+script = ExtResource("11_2ieo8")
+max_health = 6

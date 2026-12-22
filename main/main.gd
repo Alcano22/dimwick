@@ -11,6 +11,7 @@ const CAMERA_PAN_DURATION: float = 0.35
 func _ready() -> void:
 	_player.projectile_fired.connect(_on_player_projectile_fired)
 	_dungeon.room_entered.connect(_on_dungeon_room_entered)
+	_player.died.connect(_on_player_died)
 	
 	
 func _on_player_projectile_fired(projectile: Projectile) -> void:
@@ -30,3 +31,7 @@ func _on_dungeon_room_entered(room: Room, direction: Vector2i) -> void:
 	await tween.finished
 	
 	_player.set_physics_process(true)
+	
+	
+func _on_player_died() -> void:
+	get_tree().reload_current_scene.call_deferred()

@@ -51,6 +51,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_q7xho"]
+radius = 5.0
+
 [node name="Goblin" type="CharacterBody2D" unique_id=71593706]
 collision_layer = 4
 collision_mask = 5
@@ -68,3 +71,10 @@ animation = &"run"
 [node name="Health" type="Node" parent="." unique_id=7262013]
 script = ExtResource("2_nqqj1")
 metadata/_custom_type_script = "uid://by5y6f2t60w1k"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=621864646]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=533285901]
+shape = SubResource("CircleShape2D_q7xho")

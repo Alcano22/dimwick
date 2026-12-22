@@ -1,15 +1,28 @@
 class_name Player
 extends CharacterBody2D
+
 signal projectile_fired(projectile: Projectile)
+signal died
+
+const BLINK_INTERVAL: float = 0.1
 
 @export var max_speed: float = 90.0
 @export var acceleration: float = 600.0
 @export var friction: float = 450.0
 @export var projectile_scene: PackedScene
 @export var shots_per_second: float = 2.5
+@export var invincibility_duration: float = 1.0
+@export var knockback_strength: float = 160.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _health: Health = $Health
+
 var _shoot_cooldown: float = 0.0
+var _invincibility_left: float = 0.0
+
+
+func _ready() -> void:
+	_health.died.connect(died.emit)
 
 
 func _physics_process(delta: float) -> void:
@@ -21,6 +34,16 @@ func _physics_process(delta: float) -> void:
 	
 	_update_animation(direction)
 	_update_shooting(delta)
+	_update_invincibility(delta)
+	
+	
+func take_damage(amount: int, hit_direction: Vector2) -> void:
+	if _invincibility_left > 0.0:
+		return
+		
+	_invincibility_left = invincibility_duration
+	velocity = hit_direction * knockback_strength
+	_health.take_damage(amount)
 	
 
 func _update_animation(direction: Vector2) -> void:
@@ -42,6 +65,13 @@ func _update_shooting(delta: float) -> void:
 	var projectile: Projectile = projectile_scene.instantiate()
 	projectile.launch(global_position, direction)
 	projectile_fired.emit(projectile)
+	
+	
+func _update_invincibility(delta: float) -> void:
+	_invincibility_left = maxf(_invincibility_left - delta, 0.0)
+	
+	var is_faded: bool = fmod(_invincibility_left, BLINK_INTERVAL * 2.0) > BLINK_INTERVAL
+	_sprite.modulate.a = 0.3 if is_faded else 1.0
 	
 	
 func _get_shoot_direction() -> Vector2:
