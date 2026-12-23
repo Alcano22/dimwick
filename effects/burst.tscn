@@ -6,6 +6,7 @@
 light_mode = 1
 
 [node name="Burst" type="CPUParticles2D" unique_id=1226138265]
+z_index = 1
 material = SubResource("CanvasItemMaterial_3qh5s")
 emitting = false
 amount = 10

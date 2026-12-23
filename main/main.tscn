@@ -10,10 +10,12 @@
 [ext_resource type="Script" uid="uid://2o3yxh3bwelw" path="res://main/shake_camera.gd" id="7_67ri8"]
 
 [node name="Main" type="Node2D" unique_id=2042484348]
+y_sort_enabled = true
 script = ExtResource("1_xwkvk")
 light_mote_scene = ExtResource("2_4dugh")
 
 [node name="Dungeon" type="Node2D" parent="." unique_id=252787736]
+y_sort_enabled = true
 script = ExtResource("2_c651c")
 room_scene = ExtResource("1_pjrb6")
 enemy_scene = ExtResource("4_3wy1v")
@@ -27,8 +29,10 @@ zoom = Vector2(1.25, 1.25)
 script = ExtResource("7_67ri8")
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=477120852]
+y_sort_enabled = true
 
 [node name="Effects" type="Node2D" parent="." unique_id=1169865067]
+z_index = 1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=100537068]
 

@@ -10,6 +10,7 @@ const FLASH_DURATION: float = 0.15
 @export var acceleration: float = 400.0
 @export var knockback_strength: float = 120.0
 @export var contact_damage: int = 1
+@export var dark_speed_multiplier: float = 1.6
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _eyes: AnimatedSprite2D = $Eyes
@@ -33,11 +34,13 @@ func _on_health_died() -> void:
 	
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = _get_move_direction()
+	var speed_factor: float = 1.0 if _target.is_illuminating(global_position) else dark_speed_multiplier
 	
-	velocity = velocity.move_toward(direction * move_speed, acceleration * delta)
+	velocity = velocity.move_toward(direction * move_speed * speed_factor, acceleration * delta)
 	move_and_slide()
 	
 	_update_animation(direction)
+	_sprite.speed_scale = speed_factor
 	_deal_contact_damage()
 	
 	

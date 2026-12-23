@@ -6,6 +6,7 @@ signal died
 signal damaged
 
 const BLINK_INTERVAL: float = 0.1
+const LIT_RADIUS_FACTOR: float = 0.75
 
 @export var max_speed: float = 90.0
 @export var acceleration: float = 600.0
@@ -43,6 +44,11 @@ func absorb_light(amount: float) -> void:
 	
 func refill_light() -> void:
 	_light_reserve.refill()
+	
+	
+func is_illuminating(point: Vector2) -> bool:
+	var radius: float = _light.texture.get_width() / 2.0 * _light.texture_scale
+	return _light.global_position.distance_to(point) <= radius * LIT_RADIUS_FACTOR
 
 
 func _physics_process(delta: float) -> void:

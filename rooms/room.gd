@@ -101,6 +101,7 @@ func add_random_layout() -> void:
 		
 	var layout: PackedScene = layout_scenes.pick_random()
 	_obstacles = layout.instantiate()
+	_obstacles.y_sort_enabled = true
 	add_child(_obstacles)
 	move_child(_obstacles, _enemies.get_index())
 			

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dmt0qefi201eh" path="res://rooms/layouts/layout_03.tscn" id="5_7ad18"]
 
 [node name="Room" type="Node2D" unique_id=1094528987]
+y_sort_enabled = true
 script = ExtResource("1_pmtbo")
 door_scene = ExtResource("2_ya37f")
 layout_scenes = Array[PackedScene]([ExtResource("3_nacpl"), ExtResource("4_tvl54"), ExtResource("5_7ad18")])
@@ -28,3 +29,4 @@ tile_map_data = PackedByteArray("AAAAAAEAAQALAAIAAAAAAAIAAQALAAIAAAAAAAMAAQALAAI
 tile_set = ExtResource("1_nk0be")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=2020303527]
+y_sort_enabled = true
