@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bvetw57cebs17"]
+
+[ext_resource type="Texture2D" uid="uid://ckhuny55kxei7" path="res://dungeon_tileset/frames/flask_big_blue.png" id="1_fsu2e"]
+[ext_resource type="Script" uid="uid://dmvkoacs0xomr" path="res://items/stat_modifier.gd" id="2_m6hy2"]
+[ext_resource type="Script" uid="uid://dad2ckoiq3woa" path="res://items/item.gd" id="3_kalnx"]
+
+[sub_resource type="Resource" id="Resource_40t67"]
+script = ExtResource("2_m6hy2")
+stat = 2
+value = 1.0
+metadata/_custom_type_script = "uid://dmvkoacs0xomr"
+
+[sub_resource type="Resource" id="Resource_csvfr"]
+script = ExtResource("2_m6hy2")
+stat = 4
+operation = 1
+value = 1.4
+metadata/_custom_type_script = "uid://dmvkoacs0xomr"
+
+[resource]
+script = ExtResource("3_kalnx")
+display_name = "Burning Glass"
+description = "Hits harder, burns more light"
+icon = ExtResource("1_fsu2e")
+modifiers = Array[ExtResource("2_m6hy2")]([SubResource("Resource_40t67"), SubResource("Resource_csvfr")])
+metadata/_custom_type_script = "uid://dad2ckoiq3woa"

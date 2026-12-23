@@ -30,6 +30,7 @@ func _ready() -> void:
 	_ambient.color = LIT_COLOR
 	_dungeon.room_cleared.connect(_fade_ambient.bind(LIT_COLOR))
 	_player.damaged.connect(_camera.add_trauma.bind(HIT_TRAUMA))
+	_player.item_picked_up.connect(_hud.show_item)
 	
 	
 func _on_player_projectile_fired(projectile: Projectile) -> void:

@@ -2,6 +2,24 @@ class_name Hud
 extends CanvasLayer
 
 @onready var _heart_bar: HeartBar = $MarginContainer/HeartBar
+@onready var _item_label: Label = $ItemLabel
+
+var _item_tween: Tween
+
+
+func _ready() -> void:
+	_item_label.modulate.a = 0.0
+	
+	
+func show_item(item: Item) -> void:
+	_item_label.text = "%s\n%s" % [item.display_name, item.description]
+	
+	if _item_tween != null:
+		_item_tween.kill()
+	_item_tween = create_tween()
+	_item_tween.tween_property(_item_label, "modulate:a", 1.0, 0.2)
+	_item_tween.tween_interval(2.5)
+	_item_tween.tween_property(_item_label, "modulate:a", 0.0, 0.5)
 
 
 func track_health(health: Health) -> void:

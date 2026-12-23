@@ -35,6 +35,7 @@ const TILE_SIZE: Vector2 = Vector2(16.0, 16.0)
 
 @export var door_scene: PackedScene
 @export var layout_scenes: Array[PackedScene] = []
+@export var item_pickup_scene: PackedScene
 
 @onready var _floor: TileMapLayer = $Floor
 @onready var _walls: TileMapLayer = $Walls
@@ -104,6 +105,13 @@ func add_random_layout() -> void:
 	_obstacles.y_sort_enabled = true
 	add_child(_obstacles)
 	move_child(_obstacles, _enemies.get_index())
+	
+	
+func spawn_item(item: Item) -> void:
+	var pickup: ItemPickup = item_pickup_scene.instantiate()
+	pickup.item = item
+	pickup.position = SIZE / 2.0
+	add_child(pickup)
 			
 			
 func spawn_enemies(enemy_scenes: Array[PackedScene], count: int) -> void:

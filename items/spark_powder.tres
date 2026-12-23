@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://deu0ke0pa7u35"]
+
+[ext_resource type="Texture2D" uid="uid://c53ay5bcrfkdx" path="res://dungeon_tileset/frames/flask_big_red.png" id="1_b75ld"]
+[ext_resource type="Script" uid="uid://dmvkoacs0xomr" path="res://items/stat_modifier.gd" id="2_7f3wo"]
+[ext_resource type="Script" uid="uid://dad2ckoiq3woa" path="res://items/item.gd" id="3_ggl3f"]
+
+[sub_resource type="Resource" id="Resource_40t67"]
+script = ExtResource("2_7f3wo")
+stat = 1
+operation = 1
+value = 1.4
+metadata/_custom_type_script = "uid://dmvkoacs0xomr"
+
+[resource]
+script = ExtResource("3_ggl3f")
+display_name = "Spark Powder"
+description = "Shoot faster"
+icon = ExtResource("1_b75ld")
+modifiers = Array[ExtResource("2_7f3wo")]([SubResource("Resource_40t67")])
+metadata/_custom_type_script = "uid://dad2ckoiq3woa"

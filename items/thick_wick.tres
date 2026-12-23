@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c4nwobwtgj531"]
+
+[ext_resource type="Texture2D" uid="uid://bxqcf7twsaiq2" path="res://dungeon_tileset/frames/flask_big_yellow.png" id="1_hwtyv"]
+[ext_resource type="Script" uid="uid://dmvkoacs0xomr" path="res://items/stat_modifier.gd" id="2_fk3tw"]
+[ext_resource type="Script" uid="uid://dad2ckoiq3woa" path="res://items/item.gd" id="3_corjy"]
+
+[sub_resource type="Resource" id="Resource_40t67"]
+script = ExtResource("2_fk3tw")
+stat = 5
+value = 30.0
+metadata/_custom_type_script = "uid://dmvkoacs0xomr"
+
+[resource]
+script = ExtResource("3_corjy")
+display_name = "Thick Wick"
+description = "More light to burn"
+icon = ExtResource("1_hwtyv")
+modifiers = Array[ExtResource("2_fk3tw")]([SubResource("Resource_40t67")])
+metadata/_custom_type_script = "uid://dad2ckoiq3woa"

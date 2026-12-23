@@ -23,3 +23,17 @@ script = ExtResource("2_en2x2")
 full_texture = ExtResource("3_en2x2")
 half_texture = ExtResource("4_1v5rv")
 empty_texture = ExtResource("5_q43x7")
+
+[node name="ItemLabel" type="Label" parent="." unique_id=1803227558]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "Moin
+Moin"
+horizontal_alignment = 1

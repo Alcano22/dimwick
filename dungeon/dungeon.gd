@@ -13,6 +13,7 @@ const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
 @export var enemy_scenes: Array[PackedScene] = []
 @export var min_enemies: int = 2
 @export var max_enemies: int = 4
+@export var items: Array[Item] = []
 
 var _layout: Dictionary[Vector2i, RoomData] = {}
 var _rooms: Dictionary[Vector2i, Room] = {}
@@ -53,6 +54,9 @@ func _spawn_rooms() -> void:
 		if data.type == RoomData.Type.NORMAL:
 			room.add_random_layout()
 			room.spawn_enemies(enemy_scenes, randi_range(min_enemies, max_enemies))
+			
+		if data.type == RoomData.Type.TREASURE and not items.is_empty():
+			room.spawn_item(items.pick_random())
 				
 				
 func _on_door_entered(direction: Vector2i) -> void:

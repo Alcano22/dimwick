@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://fjvs7c8p58e7"]
+
+[ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="1_prgrc"]
+[ext_resource type="Script" uid="uid://ba6l1ewumrn1d" path="res://items/item_pickup.gd" id="1_wgnby"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
+radius = 8.0
+
+[node name="ItemPickup" type="Area2D" unique_id=1672595012]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_wgnby")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=630486167]
+shape = SubResource("CircleShape2D_mu6ec")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=428314738]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1203516286]
+position = Vector2(0, -6)
+color = Color(0.8703076, 0.7543485, 0.30626297, 1)
+energy = 0.8
+texture = ExtResource("1_prgrc")
+texture_scale = 0.25
