@@ -7,6 +7,11 @@ signal damaged
 
 const BLINK_INTERVAL: float = 0.1
 const LIT_RADIUS_FACTOR: float = 0.75
+const SHOT_KICK: float = -0.08
+const EMPTY_KICK: float = -0.05
+const ABSORB_KICK: float = 0.04
+const LOW_LIGHT_RATIO: float = 0.35
+const FLICKER_STRENGTH: float = 0.04
 
 @export var max_speed: float = 90.0
 @export var acceleration: float = 600.0
@@ -15,11 +20,11 @@ const LIT_RADIUS_FACTOR: float = 0.75
 @export var shots_per_second: float = 2.5
 @export var invincibility_duration: float = 1.0
 @export var knockback_strength: float = 160.0
-@export var light_per_shot: float = 8.0
+@export var light_per_shot: float = 12.0
 @export var min_light_scale: float = 0.18
 @export var max_light_scale: float = 0.6
 @export var light_smoothing: float = 10.0
-@export var light_per_kill: float = 20.0
+@export var light_per_kill: float = 15.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _health: Health = $Health
@@ -28,6 +33,8 @@ const LIT_RADIUS_FACTOR: float = 0.75
 
 var _shoot_cooldown: float = 0.0
 var _invincibility_left: float = 0.0
+var _light_scale: float = 0.0
+var _light_kick: float = 0.0
 
 
 func _ready() -> void:
@@ -40,6 +47,7 @@ func get_health() -> Health:
 	
 func absorb_light(amount: float) -> void:
 	_light_reserve.restore(amount)
+	_light_kick += ABSORB_KICK
 	
 	
 func refill_light() -> void:
@@ -47,7 +55,7 @@ func refill_light() -> void:
 	
 	
 func is_illuminating(point: Vector2) -> bool:
-	var radius: float = _light.texture.get_width() / 2.0 * _light.texture_scale
+	var radius: float = _light.texture.get_width() / 2.0 * _light_scale
 	return _light.global_position.distance_to(point) <= radius * LIT_RADIUS_FACTOR
 
 
@@ -87,10 +95,13 @@ func _update_shooting(delta: float) -> void:
 	var direction: Vector2 = _get_shoot_direction()
 	if direction.is_zero_approx() or _shoot_cooldown > 0.0:
 		return
-	if not _light_reserve.try_spend(light_per_shot):
-		return
 		
 	_shoot_cooldown = 1.0 / shots_per_second
+	if not _light_reserve.try_spend(light_per_shot):
+		_light_kick = EMPTY_KICK
+		return
+		
+	_light_kick = SHOT_KICK
 	
 	var projectile: Projectile = projectile_scene.instantiate()
 	projectile.launch(global_position, direction)
@@ -105,8 +116,17 @@ func _update_invincibility(delta: float) -> void:
 	
 	
 func _update_light(delta: float) -> void:
-	var target_scale: float = lerpf(min_light_scale, max_light_scale, _light_reserve.get_ratio())
-	_light.texture_scale = lerpf(_light.texture_scale, target_scale, 1.0 - exp(-light_smoothing * delta))
+	var ratio: float = _light_reserve.get_ratio()
+	var weight: float = 1.0 - exp(-light_smoothing * delta)
+	
+	_light_scale = lerpf(_light_scale, lerpf(min_light_scale, max_light_scale, ratio), weight)
+	_light_kick = lerpf(_light_kick, 0.0, weight)
+	
+	var time: float = Time.get_ticks_msec() / 1000.0
+	var flicker: float = sin(time * 23.0) * sin(time * 37.0) * FLICKER_STRENGTH
+	flicker *= clampf(1.0 - ratio / LOW_LIGHT_RATIO, 0.0, 1.0)
+	
+	_light.texture_scale = maxf(_light_scale + _light_kick + flicker, 0.05)
 	
 	
 func _get_shoot_direction() -> Vector2:

@@ -2,8 +2,8 @@ class_name LightReserve
 extends Node
 
 @export var maximum: float = 100.0
-@export var recharge_per_second: float = 15.0
-@export var recharge_delay: float = 0.8
+@export var recharge_per_second: float = 10.0
+@export var recharge_delay: float = 1.0
 
 var _current: float = 0.0
 var _delay_left: float = 0.0
