@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://do2qo0nkdccrg" path="res://dungeon_tileset/frames/goblin_run_anim_f2.png" id="8_a1dmc"]
 [ext_resource type="Texture2D" uid="uid://df5q3feqipcw4" path="res://dungeon_tileset/frames/goblin_run_anim_f3.png" id="9_2fgol"]
 [ext_resource type="Texture2D" uid="uid://c3owwwt68c2y3" path="res://enemies/goblin/eyes/goblin_eyes_idle_0.png" id="10_7cl5y"]
+[ext_resource type="Script" uid="uid://d12jnxof3l643" path="res://shared/character_sprite.gd" id="10_oyybb"]
 [ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="10_vx1om"]
 [ext_resource type="Texture2D" uid="uid://bvpo7kng2utqt" path="res://enemies/goblin/eyes/goblin_eyes_idle_1.png" id="11_vx1om"]
 [ext_resource type="Texture2D" uid="uid://b2wpsyhpu7x54" path="res://enemies/goblin/eyes/goblin_eyes_idle_2.png" id="12_oyybb"]
@@ -113,6 +114,7 @@ shape = SubResource("CircleShape2D_mu6ec")
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_yxi8i")
 animation = &"run"
+script = ExtResource("10_oyybb")
 
 [node name="Eyes" type="AnimatedSprite2D" parent="." unique_id=480821247]
 material = ExtResource("10_vx1om")

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://5j4mhhjilf11" path="res://dungeon_tileset/frames/imp_run_anim_f1.png" id="7_mrx2d"]
 [ext_resource type="Texture2D" uid="uid://dngdhtaxlw2rp" path="res://dungeon_tileset/frames/imp_run_anim_f2.png" id="8_o6vx5"]
 [ext_resource type="Texture2D" uid="uid://bw6033tnkbnbw" path="res://dungeon_tileset/frames/imp_run_anim_f3.png" id="9_n2uxy"]
+[ext_resource type="Script" uid="uid://d12jnxof3l643" path="res://shared/character_sprite.gd" id="10_ylmhn"]
 [ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="11_2o43l"]
 [ext_resource type="Script" uid="uid://by5y6f2t60w1k" path="res://shared/health.gd" id="18_0ohyh"]
 
@@ -71,6 +72,7 @@ shape = SubResource("CircleShape2D_mu6ec")
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_yxi8i")
 animation = &"idle"
+script = ExtResource("10_ylmhn")
 
 [node name="Health" type="Node" parent="." unique_id=7262013]
 script = ExtResource("18_0ohyh")
