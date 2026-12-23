@@ -67,6 +67,10 @@ func get_center() -> Vector2:
 	return global_position + SIZE / 2.0
 	
 	
+func is_safe() -> bool:
+	return _enemies_left == 0
+	
+	
 func get_entry_position(direction: Vector2i) -> Vector2:
 	return global_position + _get_door_position(-direction) + Vector2(direction) * ENTRY_OFFSET
 	
