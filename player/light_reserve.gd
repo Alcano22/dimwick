@@ -13,6 +13,12 @@ func _ready() -> void:
 	_current = maximum
 	
 	
+func configure(new_maximum: float, new_recharge: float) -> void:
+	_current += maxf(new_maximum - maximum, 0.0)
+	maximum = new_maximum
+	recharge_per_second = new_recharge
+	
+	
 func _physics_process(delta: float) -> void:
 	_delay_left = maxf(_delay_left - delta, 0.0)
 	if _delay_left == 0.0:

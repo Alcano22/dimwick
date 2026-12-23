@@ -4,25 +4,24 @@ extends CharacterBody2D
 signal projectile_fired(projectile: Projectile)
 signal died
 signal damaged
+signal item_picked_up(item: Item)
 
 const BLINK_INTERVAL: float = 0.1
 const SHOT_KICK: float = -0.08
 const EMPTY_KICK: float = -0.05
 const ABSORB_KICK: float = 0.04
 
-@export var max_speed: float = 90.0
 @export var acceleration: float = 600.0
 @export var friction: float = 450.0
 @export var projectile_scene: PackedScene
-@export var shots_per_second: float = 2.5
 @export var invincibility_duration: float = 1.0
 @export var knockback_strength: float = 160.0
-@export var light_per_shot: float = 12.0
 
 @onready var _sprite: CharacterSprite = $AnimatedSprite2D
 @onready var _health: Health = $Health
 @onready var _light: PlayerLight = $PointLight2D
 @onready var _light_reserve: LightReserve = $LightReserve
+@onready var _stats: PlayerStats = $PlayerStats
 
 var _shoot_cooldown: float = 0.0
 var _invincibility_left: float = 0.0
@@ -30,6 +29,20 @@ var _invincibility_left: float = 0.0
 
 func _ready() -> void:
 	_health.died.connect(died.emit)
+	_stats.changed.connect(_apply_light_stats)
+	_apply_light_stats()
+	
+	
+func pick_up(item: Item) -> void:
+	_stats.add_item(item)
+	item_picked_up.emit(item)
+	
+	
+func _apply_light_stats() -> void:
+	_light_reserve.configure(
+		_stats.get_value(StatModifier.Stat.MAX_LIGHT),
+		_stats.get_value(StatModifier.Stat.LIGHT_RECHARGE)
+	)
 	
 	
 func get_health() -> Health:
@@ -53,7 +66,7 @@ func _physics_process(delta: float) -> void:
 	var direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var rate: float = friction if direction.is_zero_approx() else acceleration
 	
-	velocity = velocity.move_toward(direction * max_speed, rate * delta)
+	velocity = velocity.move_toward(direction * _stats.get_value(StatModifier.Stat.SPEED), rate * delta)
 	move_and_slide()
 	
 	_sprite.update_movement(direction)
@@ -78,15 +91,20 @@ func _update_shooting(delta: float) -> void:
 	if direction.is_zero_approx() or _shoot_cooldown > 0.0:
 		return
 		
-	_shoot_cooldown = 1.0 / shots_per_second
-	if not _light_reserve.try_spend(light_per_shot):
+	_shoot_cooldown = 1.0 / _stats.get_value(StatModifier.Stat.FIRE_RATE)
+	if not _light_reserve.try_spend(_stats.get_value(StatModifier.Stat.SHOT_COST)):
 		_light.kick(EMPTY_KICK)
 		return
 		
 	_light.kick(SHOT_KICK)
 	
 	var projectile: Projectile = projectile_scene.instantiate()
-	projectile.launch(global_position, direction)
+	projectile.launch(
+		global_position,
+		direction,
+		roundi(_stats.get_value(StatModifier.Stat.DAMAGE)),
+		_stats.get_value(StatModifier.Stat.RANGE)
+	)
 	projectile_fired.emit(projectile)
 	
 	
