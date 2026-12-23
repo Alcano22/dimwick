@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dl2tyxsn2mp4r" path="res://rooms/room.tscn" id="1_pjrb6"]
 [ext_resource type="Script" uid="uid://bpi03b4mqh7h0" path="res://main/main.gd" id="1_xwkvk"]
+[ext_resource type="PackedScene" uid="uid://dv2g118ct8uq4" path="res://effects/light_mote.tscn" id="2_4dugh"]
 [ext_resource type="Script" uid="uid://bu48fmkw6dd40" path="res://dungeon/dungeon.gd" id="2_c651c"]
 [ext_resource type="PackedScene" uid="uid://dudurc7x2pf0y" path="res://player/player.tscn" id="2_xwkvk"]
 [ext_resource type="PackedScene" uid="uid://op56m62d1gat" path="res://enemies/goblin/goblin.tscn" id="4_3wy1v"]
@@ -9,6 +10,7 @@
 
 [node name="Main" type="Node2D" unique_id=2042484348]
 script = ExtResource("1_xwkvk")
+light_mote_scene = ExtResource("2_4dugh")
 
 [node name="Dungeon" type="Node2D" parent="." unique_id=252787736]
 script = ExtResource("2_c651c")
@@ -23,6 +25,8 @@ position = Vector2(120, 72)
 zoom = Vector2(1.25, 1.25)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=477120852]
+
+[node name="Effects" type="Node2D" parent="." unique_id=1169865067]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=100537068]
 

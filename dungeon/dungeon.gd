@@ -2,7 +2,7 @@ class_name Dungeon
 extends Node2D
 
 signal room_entered(room: Room, direction: Vector2i)
-signal enemy_killed
+signal enemy_killed(death_position: Vector2)
 signal room_cleared
 
 const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)

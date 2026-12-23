@@ -36,8 +36,8 @@ func get_health() -> Health:
 	return _health
 	
 	
-func absorb_kill_light() -> void:
-	_light_reserve.restore(light_per_kill)
+func absorb_light(amount: float) -> void:
+	_light_reserve.restore(amount)
 	
 	
 func refill_light() -> void:

@@ -2,7 +2,7 @@ class_name Room
 extends Node2D
 
 signal door_entered(direction: Vector2i)
-signal enemy_killed
+signal enemy_killed(death_position: Vector2)
 signal cleared
 
 const SIZE: Vector2 = Vector2(240.0, 144.0)
@@ -111,7 +111,7 @@ func spawn_enemies(enemy_scene: PackedScene, count: int) -> void:
 		var enemy: Enemy = enemy_scene.instantiate()
 		enemy.position = _floor.map_to_local(cell)
 		enemy.process_mode = Node.PROCESS_MODE_DISABLED
-		enemy.died.connect(_on_enemy_died)
+		enemy.died.connect(_on_enemy_died.bind(enemy))
 		_enemies.add_child(enemy)
 		_enemies_left += 1
 		
@@ -126,9 +126,9 @@ func activate() -> void:
 		enemy.process_mode = Node.PROCESS_MODE_INHERIT
 		
 		
-func _on_enemy_died() -> void:
+func _on_enemy_died(enemy: Enemy) -> void:
 	_enemies_left -= 1
-	enemy_killed.emit()
+	enemy_killed.emit(enemy.global_position)
 	if _enemies_left > 0:
 		return
 		
