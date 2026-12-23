@@ -40,7 +40,7 @@ func get_light_reward() -> float:
 	
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = _get_move_direction()
-	var speed_factor: float = 1.0 if _target.is_illuminating(global_position) else dark_speed_multiplier
+	var speed_factor: float = 1.0 if _target.get_light().is_illuminating(global_position) else dark_speed_multiplier
 	
 	velocity = velocity.move_toward(direction * move_speed * speed_factor, acceleration * delta)
 	move_and_slide()
@@ -99,7 +99,7 @@ func _update_eye_glow() -> void:
 	if _eyes == null:
 		return
 	
-	var strength: float = _target.get_light_strength(_eyes.global_position)
+	var strength: float = _target.get_light().get_strength(_eyes.global_position)
 	_eyes.modulate.a = 1.0 - smoothstep(0.0, EYE_FADE_END, strength)
 		
 		
