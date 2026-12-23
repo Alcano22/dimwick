@@ -9,14 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://5j4mhhjilf11" path="res://dungeon_tileset/frames/imp_run_anim_f1.png" id="7_mrx2d"]
 [ext_resource type="Texture2D" uid="uid://dngdhtaxlw2rp" path="res://dungeon_tileset/frames/imp_run_anim_f2.png" id="8_o6vx5"]
 [ext_resource type="Texture2D" uid="uid://bw6033tnkbnbw" path="res://dungeon_tileset/frames/imp_run_anim_f3.png" id="9_n2uxy"]
-[ext_resource type="Texture2D" uid="uid://hvnjr68tiagv" path="res://enemies/light_eater/eyes/light_eater_eyes_idle_0.png" id="10_hppps"]
-[ext_resource type="Texture2D" uid="uid://febfodh5sp3c" path="res://enemies/light_eater/eyes/light_eater_eyes_idle_1.png" id="11_ocu2h"]
-[ext_resource type="Texture2D" uid="uid://clwdv5xdf4xao" path="res://enemies/light_eater/eyes/light_eater_eyes_idle_2.png" id="12_cbmt8"]
-[ext_resource type="Texture2D" uid="uid://c17mtp74ut2fr" path="res://enemies/light_eater/eyes/light_eater_eyes_idle_3.png" id="13_7vad8"]
-[ext_resource type="Texture2D" uid="uid://4xired3jsjka" path="res://enemies/light_eater/eyes/light_eater_eyes_run_0.png" id="14_83hg6"]
-[ext_resource type="Texture2D" uid="uid://c0pirrx0gejya" path="res://enemies/light_eater/eyes/light_eater_eyes_run_1.png" id="15_o5jpi"]
-[ext_resource type="Texture2D" uid="uid://usp4alpmsvcy" path="res://enemies/light_eater/eyes/light_eater_eyes_run_2.png" id="16_mrx2d"]
-[ext_resource type="Texture2D" uid="uid://wmp4kql1dlqe" path="res://enemies/light_eater/eyes/light_eater_eyes_run_3.png" id="17_o6vx5"]
 [ext_resource type="Script" uid="uid://by5y6f2t60w1k" path="res://shared/health.gd" id="18_0ohyh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
@@ -59,46 +51,6 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7cl5y"]
-light_mode = 1
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_mu6ec"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("10_hppps")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_ocu2h")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_cbmt8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_7vad8")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("14_83hg6")
-}, {
-"duration": 1.0,
-"texture": ExtResource("15_o5jpi")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_mrx2d")
-}, {
-"duration": 1.0,
-"texture": ExtResource("17_o6vx5")
-}],
-"loop": 1,
-"name": &"run",
-"speed": 8.0
-}]
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_q7xho"]
 radius = 5.0
 
@@ -128,12 +80,6 @@ shape = SubResource("CircleShape2D_mu6ec")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009881706]
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_yxi8i")
-animation = &"idle"
-
-[node name="Eyes" type="AnimatedSprite2D" parent="." unique_id=480821247]
-material = SubResource("CanvasItemMaterial_7cl5y")
-position = Vector2(0, -3)
-sprite_frames = SubResource("SpriteFrames_mu6ec")
 animation = &"idle"
 
 [node name="Health" type="Node" parent="." unique_id=7262013]

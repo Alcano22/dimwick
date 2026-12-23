@@ -44,8 +44,6 @@ func _update_size() -> void:
 	var fullness: float = _eaten_light / max_eaten_light
 	var size: float = 1.0 + max_growth * fullness
 	
-	for sprite: AnimatedSprite2D in [_sprite, _eyes]:
-		sprite.scale = Vector2.ONE * size
-		sprite.position.y = SPRITE_BASE_Y - SPRITE_HALF_HEIGHT * (size - 1.0)
-		
+	_sprite.scale = Vector2.ONE * size
+	_sprite.position.y = SPRITE_BASE_Y - SPRITE_HALF_HEIGHT * (size - 1.0)
 	_glow.texture_scale = lerpf(0.1, 0.35, fullness)

@@ -15,7 +15,7 @@ const EYE_FADE_END: float = 0.4
 @export var light_reward: float = 15.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var _eyes: AnimatedSprite2D = $Eyes
+@onready var _eyes: AnimatedSprite2D = get_node_or_null("Eyes")
 @onready var _health: Health = $Health
 @onready var _hitbox: Area2D = $Hitbox
 
@@ -49,11 +49,6 @@ func _physics_process(delta: float) -> void:
 	_sprite.speed_scale = speed_factor
 	_update_eye_glow()
 	_deal_contact_damage()
-	
-	
-func _update_eye_glow() -> void:
-	var strength: float = _target.get_light_strength(_eyes.global_position)
-	_eyes.modulate.a = 1.0 - smoothstep(0.0, EYE_FADE_END, strength)
 	
 	
 func _deal_contact_damage() -> void:
@@ -92,9 +87,20 @@ func _update_animation(direction: Vector2) -> void:
 	
 	
 func _sync_eyes():
+	if _eyes == null:
+		return
+	
 	_eyes.animation = _sprite.animation
 	_eyes.frame = _sprite.frame
 	_eyes.flip_h = _sprite.flip_h
+	
+	
+func _update_eye_glow() -> void:
+	if _eyes == null:
+		return
+	
+	var strength: float = _target.get_light_strength(_eyes.global_position)
+	_eyes.modulate.a = 1.0 - smoothstep(0.0, EYE_FADE_END, strength)
 		
 		
 func _flash() -> void:
