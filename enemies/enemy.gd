@@ -11,6 +11,7 @@ const FLASH_DURATION: float = 0.15
 @export var knockback_strength: float = 120.0
 @export var contact_damage: int = 1
 @export var dark_speed_multiplier: float = 1.6
+@export var light_reward: float = 15.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _eyes: AnimatedSprite2D = $Eyes
@@ -28,8 +29,12 @@ func _ready() -> void:
 	
 	
 func _on_health_died() -> void:
-	died.emit()
 	queue_free()
+	died.emit()
+	
+	
+func get_light_reward() -> float:
+	return light_reward
 	
 	
 func _physics_process(delta: float) -> void:

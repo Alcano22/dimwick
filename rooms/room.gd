@@ -2,7 +2,7 @@ class_name Room
 extends Node2D
 
 signal door_entered(direction: Vector2i)
-signal enemy_killed(death_position: Vector2)
+signal enemy_killed(death_position: Vector2, light: float)
 signal cleared
 
 const SIZE: Vector2 = Vector2(240.0, 144.0)
@@ -106,14 +106,14 @@ func add_random_layout() -> void:
 	move_child(_obstacles, _enemies.get_index())
 			
 			
-func spawn_enemies(enemy_scene: PackedScene, count: int) -> void:
+func spawn_enemies(enemy_scenes: Array[PackedScene], count: int) -> void:
 	_build_grid()
 	
 	var cells: Array[Vector2i] = _get_spawn_cells()
 	cells.shuffle()
 	
 	for cell: Vector2i in cells.slice(0, count):
-		var enemy: Enemy = enemy_scene.instantiate()
+		var enemy: Enemy = enemy_scenes.pick_random().instantiate()
 		enemy.room = self
 		enemy.position = _floor.map_to_local(cell)
 		enemy.process_mode = Node.PROCESS_MODE_DISABLED
@@ -164,7 +164,7 @@ func activate() -> void:
 		
 func _on_enemy_died(enemy: Enemy) -> void:
 	_enemies_left -= 1
-	enemy_killed.emit(enemy.global_position)
+	enemy_killed.emit(enemy.global_position, enemy.get_light_reward())
 	if _enemies_left > 0:
 		return
 		

@@ -2,7 +2,7 @@ class_name Dungeon
 extends Node2D
 
 signal room_entered(room: Room, direction: Vector2i)
-signal enemy_killed(death_position: Vector2)
+signal enemy_killed(death_position: Vector2, light: float)
 signal room_cleared
 
 const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
@@ -10,7 +10,7 @@ const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
 @export var room_scene: PackedScene
 @export var room_count: int = 10
 @export var dungeon_seed: int = 0
-@export var enemy_scene: PackedScene
+@export var enemy_scenes: Array[PackedScene] = []
 @export var min_enemies: int = 2
 @export var max_enemies: int = 4
 
@@ -52,7 +52,7 @@ func _spawn_rooms() -> void:
 				
 		if data.type == RoomData.Type.NORMAL:
 			room.add_random_layout()
-			room.spawn_enemies(enemy_scene, randi_range(min_enemies, max_enemies))
+			room.spawn_enemies(enemy_scenes, randi_range(min_enemies, max_enemies))
 				
 				
 func _on_door_entered(direction: Vector2i) -> void:

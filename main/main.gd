@@ -4,7 +4,8 @@ const CAMERA_PAN_DURATION: float = 0.35
 const AMBIENT_FADE_DURATION: float = 0.6
 const DARK_COLOR: Color = Color.BLACK
 const LIT_COLOR: Color = Color(0.29, 0.27, 0.38)
-const MOTES_PER_KILL: int = 5
+const LIGHT_PER_MOTE: float = 3.0
+const MAX_MOTES: int = 8
 const HIT_TRAUMA: float = 0.7
 const KILL_TRAUMA: float = 0.4
 
@@ -62,9 +63,22 @@ func _on_player_died() -> void:
 	get_tree().reload_current_scene.call_deferred()
 	
 	
-func _on_enemy_killed(death_position: Vector2) -> void:
+func _on_enemy_killed(death_position: Vector2, light: float) -> void:
 	_camera.add_trauma(KILL_TRAUMA)
-	for i: int in MOTES_PER_KILL:
+	
+	var target: Node2D = _find_light_target(death_position)
+	var count: int = clampi(ceili(light / LIGHT_PER_MOTE), 1, MAX_MOTES)
+	for i: int in count:
 		var mote: LightMote = light_mote_scene.instantiate()
-		mote.launch(death_position, _player, _player.light_per_kill / MOTES_PER_KILL)
+		mote.launch(death_position, target, _player, light / count)
 		_effects.add_child(mote)
+		
+		
+func _find_light_target(from: Vector2) -> Node2D:
+	var closest: Node2D = _player
+	for eater: LightEater in get_tree().get_nodes_in_group("light_eaters"):
+		if eater.is_queued_for_deletion() or not eater.can_process() or eater.is_full():
+			continue
+		if eater.global_position.distance_to(from) < closest.global_position.distance_to(from):
+			closest = eater
+	return closest

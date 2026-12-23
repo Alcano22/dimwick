@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bu48fmkw6dd40" path="res://dungeon/dungeon.gd" id="2_c651c"]
 [ext_resource type="PackedScene" uid="uid://dudurc7x2pf0y" path="res://player/player.tscn" id="2_xwkvk"]
 [ext_resource type="PackedScene" uid="uid://op56m62d1gat" path="res://enemies/goblin/goblin.tscn" id="4_3wy1v"]
+[ext_resource type="PackedScene" uid="uid://bmu1ypfyxkjsc" path="res://enemies/light_eater/light_eater.tscn" id="6_grrlh"]
 [ext_resource type="PackedScene" uid="uid://bmjhcg4cggwkg" path="res://ui/hud.tscn" id="6_kfbq2"]
 [ext_resource type="Script" uid="uid://2o3yxh3bwelw" path="res://main/shake_camera.gd" id="7_67ri8"]
 
@@ -18,7 +19,7 @@ light_mote_scene = ExtResource("2_4dugh")
 y_sort_enabled = true
 script = ExtResource("2_c651c")
 room_scene = ExtResource("1_pjrb6")
-enemy_scene = ExtResource("4_3wy1v")
+enemy_scenes = Array[PackedScene]([ExtResource("4_3wy1v"), ExtResource("4_3wy1v"), ExtResource("4_3wy1v"), ExtResource("6_grrlh")])
 
 [node name="Player" parent="." unique_id=234795936 instance=ExtResource("2_xwkvk")]
 position = Vector2(120, 72)

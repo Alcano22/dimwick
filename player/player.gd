@@ -24,7 +24,6 @@ const FLICKER_STRENGTH: float = 0.04
 @export var min_light_scale: float = 0.18
 @export var max_light_scale: float = 0.6
 @export var light_smoothing: float = 10.0
-@export var light_per_kill: float = 15.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _health: Health = $Health
