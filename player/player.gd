@@ -56,6 +56,11 @@ func refill_light() -> void:
 func is_illuminating(point: Vector2) -> bool:
 	var radius: float = _light.texture.get_width() / 2.0 * _light_scale
 	return _light.global_position.distance_to(point) <= radius * LIT_RADIUS_FACTOR
+	
+	
+func get_light_strength(point: Vector2) -> float:
+	var radius: float = _light.texture.get_width() / 2.0 * _light.texture_scale
+	return clampf(1.0 - _light.global_position.distance_to(point) / radius, 0.0, 1.0)
 
 
 func _physics_process(delta: float) -> void:

@@ -5,6 +5,7 @@ signal died
 
 const FLASH_COLOR: Color = Color(4.0, 4.0, 4.0)
 const FLASH_DURATION: float = 0.15
+const EYE_FADE_END: float = 0.4
 
 @export var move_speed: float = 45.0
 @export var acceleration: float = 400.0
@@ -46,7 +47,13 @@ func _physics_process(delta: float) -> void:
 	
 	_update_animation(direction)
 	_sprite.speed_scale = speed_factor
+	_update_eye_glow()
 	_deal_contact_damage()
+	
+	
+func _update_eye_glow() -> void:
+	var strength: float = _target.get_light_strength(_eyes.global_position)
+	_eyes.modulate.a = 1.0 - smoothstep(0.0, EYE_FADE_END, strength)
 	
 	
 func _deal_contact_damage() -> void:

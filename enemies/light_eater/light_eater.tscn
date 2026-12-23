@@ -128,13 +128,13 @@ shape = SubResource("CircleShape2D_mu6ec")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009881706]
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_yxi8i")
-animation = &"run"
+animation = &"idle"
 
 [node name="Eyes" type="AnimatedSprite2D" parent="." unique_id=480821247]
 material = SubResource("CanvasItemMaterial_7cl5y")
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_mu6ec")
-animation = &"run"
+animation = &"idle"
 
 [node name="Health" type="Node" parent="." unique_id=7262013]
 script = ExtResource("18_0ohyh")
