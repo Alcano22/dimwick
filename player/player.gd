@@ -19,7 +19,7 @@ const ABSORB_KICK: float = 0.04
 @export var knockback_strength: float = 160.0
 @export var light_per_shot: float = 12.0
 
-@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _sprite: CharacterSprite = $AnimatedSprite2D
 @onready var _health: Health = $Health
 @onready var _light: PlayerLight = $PointLight2D
 @onready var _light_reserve: LightReserve = $LightReserve
@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	velocity = velocity.move_toward(direction * max_speed, rate * delta)
 	move_and_slide()
 	
-	_update_animation(direction)
+	_sprite.update_movement(direction)
 	_update_shooting(delta)
 	_update_invincibility(delta)
 	_light.update_light(_light_reserve.get_ratio(), delta)
@@ -71,14 +71,6 @@ func take_damage(amount: int, hit_direction: Vector2) -> void:
 	damaged.emit()
 	_health.take_damage(amount)
 	
-
-func _update_animation(direction: Vector2) -> void:
-	_sprite.play("idle" if direction.is_zero_approx() else "run")
-	
-	if direction.x != 0.0:
-		_sprite.flip_h = direction.x < 0.0
-		
-		
 func _update_shooting(delta: float) -> void:
 	_shoot_cooldown = maxf(_shoot_cooldown - delta, 0.0)
 	

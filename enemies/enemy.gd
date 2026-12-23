@@ -14,7 +14,7 @@ const EYE_FADE_END: float = 0.4
 @export var dark_speed_multiplier: float = 1.6
 @export var light_reward: float = 15.0
 
-@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _sprite: CharacterSprite = $AnimatedSprite2D
 @onready var _eyes: AnimatedSprite2D = get_node_or_null("Eyes")
 @onready var _health: Health = $Health
 @onready var _hitbox: Area2D = $Hitbox
@@ -45,7 +45,8 @@ func _physics_process(delta: float) -> void:
 	velocity = velocity.move_toward(direction * move_speed * speed_factor, acceleration * delta)
 	move_and_slide()
 	
-	_update_animation(direction)
+	_sprite.update_movement(direction)
+	_sync_eyes()
 	_sprite.speed_scale = speed_factor
 	_update_eye_glow()
 	_deal_contact_damage()
@@ -75,15 +76,6 @@ func _get_chase_direction() -> Vector2:
 		
 	var waypoint: Vector2 = room.get_next_waypoint(global_position, _target.global_position)
 	return global_position.direction_to(waypoint)
-	
-	
-func _update_animation(direction: Vector2) -> void:
-	_sprite.play("idle" if direction.is_zero_approx() else "run")
-	
-	if direction.x != 0.0:
-		_sprite.flip_h = direction.x < 0.0
-		
-	_sync_eyes()
 	
 	
 func _sync_eyes():
