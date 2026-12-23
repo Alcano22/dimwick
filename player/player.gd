@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 signal projectile_fired(projectile: Projectile)
 signal died
+signal damaged
 
 const BLINK_INTERVAL: float = 0.1
 
@@ -63,6 +64,7 @@ func take_damage(amount: int, hit_direction: Vector2) -> void:
 		
 	_invincibility_left = invincibility_duration
 	velocity = hit_direction * knockback_strength
+	damaged.emit()
 	_health.take_damage(amount)
 	
 

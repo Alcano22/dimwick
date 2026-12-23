@@ -11,12 +11,13 @@ const FLASH_DURATION: float = 0.15
 @export var knockback_strength: float = 120.0
 @export var contact_damage: int = 1
 
-var _target: Player
-
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _eyes: AnimatedSprite2D = $Eyes
 @onready var _health: Health = $Health
 @onready var _hitbox: Area2D = $Hitbox
+
+var _target: Player
+var room: Room
 
 
 func _ready() -> void:
@@ -55,6 +56,15 @@ func take_damage(amount: int, hit_direction: Vector2) -> void:
 
 func _get_move_direction() -> Vector2:
 	return Vector2.ZERO
+	
+	
+func _get_chase_direction() -> Vector2:
+	var to_target: Vector2 = _target.global_position - global_position
+	if not test_move(global_transform, to_target):
+		return to_target.normalized()
+		
+	var waypoint: Vector2 = room.get_next_waypoint(global_position, _target.global_position)
+	return global_position.direction_to(waypoint)
 	
 	
 func _update_animation(direction: Vector2) -> void:

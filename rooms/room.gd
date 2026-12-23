@@ -31,6 +31,7 @@ const DOORWAY_TILES: Dictionary[Vector2i, Vector2i] = {
 const LOCK_TILE: Vector2i = Vector2i(3, 3)
 const INNER_CELLS: Rect2i = Rect2i(1, 1, 13, 7);
 const MIN_DOOR_DISTANCE: float = 3.5
+const TILE_SIZE: Vector2 = Vector2(16.0, 16.0)
 
 @export var door_scene: PackedScene
 @export var layout_scenes: Array[PackedScene] = []
@@ -42,6 +43,7 @@ const MIN_DOOR_DISTANCE: float = 3.5
 var _door_directions: Array[Vector2i] = []
 var _enemies_left: int = 0
 var _obstacles: TileMapLayer
+var _grid: AStarGrid2D
 
 
 func _ready() -> void:
@@ -104,16 +106,49 @@ func add_random_layout() -> void:
 			
 			
 func spawn_enemies(enemy_scene: PackedScene, count: int) -> void:
+	_build_grid()
+	
 	var cells: Array[Vector2i] = _get_spawn_cells()
 	cells.shuffle()
 	
 	for cell: Vector2i in cells.slice(0, count):
 		var enemy: Enemy = enemy_scene.instantiate()
+		enemy.room = self
 		enemy.position = _floor.map_to_local(cell)
 		enemy.process_mode = Node.PROCESS_MODE_DISABLED
 		enemy.died.connect(_on_enemy_died.bind(enemy))
 		_enemies.add_child(enemy)
 		_enemies_left += 1
+		
+		
+func get_next_waypoint(from: Vector2, to: Vector2) -> Vector2:
+	var path: Array[Vector2i] = _grid.get_id_path(_get_grid_cell(from), _get_grid_cell(to), true)
+	if path.size() < 2:
+		return to
+		
+	return _floor.to_global(_floor.map_to_local(path[1]))
+	
+	
+func _build_grid() -> void:
+	_grid = AStarGrid2D.new()
+	_grid.region = INNER_CELLS
+	_grid.cell_size = TILE_SIZE
+	_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	_grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
+	_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
+	_grid.update()
+	
+	if _obstacles == null:
+		return
+	
+	for cell: Vector2i in _obstacles.get_used_cells():
+		if INNER_CELLS.has_point(cell):
+			_grid.set_point_solid(cell)
+			
+			
+func _get_grid_cell(point: Vector2) -> Vector2i:
+	var cell: Vector2i = _floor.local_to_map(_floor.to_local(point))
+	return cell.clamp(INNER_CELLS.position, INNER_CELLS.end - Vector2i.ONE)
 		
 
 func activate() -> void:

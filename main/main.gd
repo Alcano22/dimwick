@@ -5,13 +5,15 @@ const AMBIENT_FADE_DURATION: float = 0.6
 const DARK_COLOR: Color = Color.BLACK
 const LIT_COLOR: Color = Color(0.29, 0.27, 0.38)
 const MOTES_PER_KILL: int = 5
+const HIT_TRAUMA: float = 0.7
+const KILL_TRAUMA: float = 0.4
 
 @export var light_mote_scene: PackedScene
 
 @onready var _player: Player = $Player
 @onready var _projectiles: Node2D = $Projectiles
 @onready var _dungeon: Dungeon = $Dungeon
-@onready var _camera: Camera2D = $Camera2D
+@onready var _camera: ShakeCamera = $Camera2D
 @onready var _hud: Hud = $Hud
 @onready var _ambient: CanvasModulate = $CanvasModulate
 @onready var _effects: Node2D = $Effects
@@ -26,6 +28,7 @@ func _ready() -> void:
 	_dungeon.room_cleared.connect(_player.refill_light)
 	_ambient.color = LIT_COLOR
 	_dungeon.room_cleared.connect(_fade_ambient.bind(LIT_COLOR))
+	_player.damaged.connect(_camera.add_trauma.bind(HIT_TRAUMA))
 	
 	
 func _on_player_projectile_fired(projectile: Projectile) -> void:
@@ -60,6 +63,7 @@ func _on_player_died() -> void:
 	
 	
 func _on_enemy_killed(death_position: Vector2) -> void:
+	_camera.add_trauma(KILL_TRAUMA)
 	for i: int in MOTES_PER_KILL:
 		var mote: LightMote = light_mote_scene.instantiate()
 		mote.launch(death_position, _player, _player.light_per_kill / MOTES_PER_KILL)
