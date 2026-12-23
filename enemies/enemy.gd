@@ -66,7 +66,7 @@ func take_damage(amount: int, hit_direction: Vector2) -> void:
 	
 
 func _get_move_direction() -> Vector2:
-	return Vector2.ZERO
+	return _get_chase_direction()
 	
 	
 func _get_chase_direction() -> Vector2:
@@ -78,7 +78,7 @@ func _get_chase_direction() -> Vector2:
 	return global_position.direction_to(waypoint)
 	
 	
-func _sync_eyes():
+func _sync_eyes() -> void:
 	if _eyes == null:
 		return
 	

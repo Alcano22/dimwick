@@ -29,7 +29,7 @@ const DOORWAY_TILES: Dictionary[Vector2i, Vector2i] = {
 	Vector2i.LEFT:  Vector2i(4, 2)
 }
 const LOCK_TILE: Vector2i = Vector2i(3, 3)
-const INNER_CELLS: Rect2i = Rect2i(1, 1, 13, 7);
+const INNER_CELLS: Rect2i = Rect2i(1, 1, 13, 7)
 const MIN_DOOR_DISTANCE: float = 3.5
 const TILE_SIZE: Vector2 = Vector2(16.0, 16.0)
 
@@ -156,8 +156,8 @@ func activate() -> void:
 	if _enemies_left == 0:
 		return
 		
-	for direction: Vector2i in _door_directions:
-		_walls.set_cell(DOOR_CELLS[direction], FLOOR_SOURCE_ID, LOCK_TILE)
+	_set_doors_locked(true)
+	
 	for enemy: Node in _enemies.get_children():
 		enemy.process_mode = Node.PROCESS_MODE_INHERIT
 		
@@ -168,8 +168,7 @@ func _on_enemy_died(enemy: Enemy) -> void:
 	if _enemies_left > 0:
 		return
 		
-	for direction: Vector2i in _door_directions:
-		_walls.erase_cell(DOOR_CELLS[direction])
+	_set_doors_locked(false)
 	cleared.emit()
 		
 		
@@ -192,3 +191,11 @@ func _is_far_from_doors(cell: Vector2i) -> bool:
 		if Vector2(cell).distance_to(Vector2(door_cell)) < MIN_DOOR_DISTANCE:
 			return false
 	return true
+	
+	
+func _set_doors_locked(is_locked: bool) -> void:
+	for direction: Vector2i in _door_directions:
+		if is_locked:
+			_walls.set_cell(DOOR_CELLS[direction], FLOOR_SOURCE_ID, LOCK_TILE)
+		else:
+			_walls.erase_cell(DOOR_CELLS[direction])

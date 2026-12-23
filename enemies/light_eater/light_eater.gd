@@ -36,10 +36,6 @@ func get_light_reward() -> float:
 	return light_reward + _eaten_light
 	
 	
-func _get_move_direction() -> Vector2:
-	return _get_chase_direction()
-	
-	
 func _update_size() -> void:
 	var fullness: float = _eaten_light / max_eaten_light
 	var size: float = 1.0 + max_growth * fullness
