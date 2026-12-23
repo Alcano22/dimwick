@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://pdjtp8xwpmp"]
 
 [ext_resource type="Script" uid="uid://cvk33ghc804mp" path="res://projectiles/projectile.gd" id="1_wrf7x"]
+[ext_resource type="PackedScene" uid="uid://sqskeg3nkfwu" path="res://effects/burst.tscn" id="2_7nr1q"]
 [ext_resource type="Texture2D" uid="uid://foqivdlhgyrk" path="res://projectiles/bullet_projectile.png" id="2_ighsu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
@@ -21,6 +22,7 @@ fill_to = Vector2(1, 0.5)
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_wrf7x")
+burst_scene = ExtResource("2_7nr1q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1736776751]
 shape = SubResource("CircleShape2D_mu6ec")

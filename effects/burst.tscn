@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://sqskeg3nkfwu"]
+
+[ext_resource type="Script" uid="uid://d07m44hg8soa0" path="res://effects/burst.gd" id="1_8jp2a"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3qh5s"]
+light_mode = 1
+
+[node name="Burst" type="CPUParticles2D" unique_id=1226138265]
+material = SubResource("CanvasItemMaterial_3qh5s")
+emitting = false
+amount = 10
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 70.0
+color = Color(0.98039216, 0.79607844, 0.24313726, 1)
+script = ExtResource("1_8jp2a")

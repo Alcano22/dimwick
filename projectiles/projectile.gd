@@ -5,6 +5,7 @@ extends Area2D
 @export var max_range: float = 120.0
 @export var spin_speed: float = 360.0
 @export var damage: int = 1
+@export var burst_scene: PackedScene
 
 @onready var _sprite: Sprite2D = $Sprite2D 
 
@@ -24,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	_sprite.rotation_degrees += spin_speed * delta
 	
 	if _travelled >= max_range:
-		queue_free()
+		_shatter()
 
 
 func launch(start: Vector2, direction: Vector2) -> void:
@@ -37,4 +38,14 @@ func _on_body_entered(body: Node2D) -> void:
 	if enemy != null:
 		enemy.take_damage(damage, _direction)
 	
+	_shatter()
+
+
+func _shatter() -> void:
+	if is_queued_for_deletion():
+		return
+		
+	var burst: Burst = burst_scene.instantiate()
+	burst.position = position + _sprite.position
+	get_parent().add_child(burst)
 	queue_free()
