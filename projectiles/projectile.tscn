@@ -6,6 +6,17 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
 radius = 3.0
 
+[sub_resource type="Gradient" id="Gradient_q7xho"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ighsu"]
+gradient = SubResource("Gradient_q7xho")
+width = 320
+height = 320
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="Projectile" type="Area2D" unique_id=1089797636]
 collision_layer = 8
 collision_mask = 5
@@ -17,3 +28,10 @@ shape = SubResource("CircleShape2D_mu6ec")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=60938917]
 position = Vector2(0, -6)
 texture = ExtResource("2_ighsu")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1768976058]
+position = Vector2(0, -6)
+color = Color(0.8703076, 0.7543485, 0.30626297, 1)
+energy = 0.8
+texture = SubResource("GradientTexture2D_ighsu")
+texture_scale = 0.25

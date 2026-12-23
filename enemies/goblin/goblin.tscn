@@ -10,6 +10,14 @@
 [ext_resource type="Texture2D" uid="uid://dyh6p2d8amfhi" path="res://dungeon_tileset/frames/goblin_run_anim_f1.png" id="7_yp0bf"]
 [ext_resource type="Texture2D" uid="uid://do2qo0nkdccrg" path="res://dungeon_tileset/frames/goblin_run_anim_f2.png" id="8_a1dmc"]
 [ext_resource type="Texture2D" uid="uid://df5q3feqipcw4" path="res://dungeon_tileset/frames/goblin_run_anim_f3.png" id="9_2fgol"]
+[ext_resource type="Texture2D" uid="uid://c3owwwt68c2y3" path="res://enemies/goblin/eyes/goblin_eyes_idle_0.png" id="10_7cl5y"]
+[ext_resource type="Texture2D" uid="uid://bvpo7kng2utqt" path="res://enemies/goblin/eyes/goblin_eyes_idle_1.png" id="11_vx1om"]
+[ext_resource type="Texture2D" uid="uid://b2wpsyhpu7x54" path="res://enemies/goblin/eyes/goblin_eyes_idle_2.png" id="12_oyybb"]
+[ext_resource type="Texture2D" uid="uid://bk3ri6c48u05j" path="res://enemies/goblin/eyes/goblin_eyes_idle_3.png" id="13_ot37l"]
+[ext_resource type="Texture2D" uid="uid://doaqiwxdjxkqu" path="res://enemies/goblin/eyes/goblin_eyes_run_0.png" id="14_np83m"]
+[ext_resource type="Texture2D" uid="uid://b0s8og7np2q45" path="res://enemies/goblin/eyes/goblin_eyes_run_1.png" id="15_5rqhn"]
+[ext_resource type="Texture2D" uid="uid://chi24yas73aok" path="res://enemies/goblin/eyes/goblin_eyes_run_2.png" id="16_yyxaq"]
+[ext_resource type="Texture2D" uid="uid://68a5jccg87mi" path="res://enemies/goblin/eyes/goblin_eyes_run_3.png" id="17_r2nnb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
 radius = 5.0
@@ -51,6 +59,46 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7cl5y"]
+light_mode = 1
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mu6ec"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_7cl5y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vx1om")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_oyybb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ot37l")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_np83m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_5rqhn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_yyxaq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_r2nnb")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_q7xho"]
 radius = 5.0
 
@@ -66,6 +114,12 @@ shape = SubResource("CircleShape2D_mu6ec")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009881706]
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_yxi8i")
+animation = &"run"
+
+[node name="Eyes" type="AnimatedSprite2D" parent="." unique_id=480821247]
+material = SubResource("CanvasItemMaterial_7cl5y")
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_mu6ec")
 animation = &"run"
 
 [node name="Health" type="Node" parent="." unique_id=7262013]

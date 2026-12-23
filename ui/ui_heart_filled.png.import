@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbunutup0yqw5"
-path="res://.godot/imported/ui_heart_empty.png-7d2b31093905b9ea8a0ab59de23f1a9e.ctex"
+uid="uid://ru431e0roniy"
+path="res://.godot/imported/ui_heart_filled.png-d1f14dc0655534f12c6d076f2270596d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://dungeon_tileset/frames/ui_heart_empty.png"
-dest_files=["res://.godot/imported/ui_heart_empty.png-7d2b31093905b9ea8a0ab59de23f1a9e.ctex"]
+source_file="res://ui/ui_heart_filled.png"
+dest_files=["res://.godot/imported/ui_heart_filled.png-d1f14dc0655534f12c6d076f2270596d.ctex"]
 
 [params]
 

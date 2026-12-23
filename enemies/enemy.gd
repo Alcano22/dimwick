@@ -14,6 +14,7 @@ const FLASH_DURATION: float = 0.15
 var _target: Player
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _eyes: AnimatedSprite2D = $Eyes
 @onready var _health: Health = $Health
 @onready var _hitbox: Area2D = $Hitbox
 
@@ -21,6 +22,7 @@ var _target: Player
 func _ready() -> void:
 	_target = get_tree().get_first_node_in_group("player")
 	_health.died.connect(_on_health_died)
+	_sync_eyes()
 	
 	
 func _on_health_died() -> void:
@@ -60,6 +62,14 @@ func _update_animation(direction: Vector2) -> void:
 	
 	if direction.x != 0.0:
 		_sprite.flip_h = direction.x < 0.0
+		
+	_sync_eyes()
+	
+	
+func _sync_eyes():
+	_eyes.animation = _sprite.animation
+	_eyes.frame = _sprite.frame
+	_eyes.flip_h = _sprite.flip_h
 		
 		
 func _flash() -> void:

@@ -13,9 +13,16 @@ const BLINK_INTERVAL: float = 0.1
 @export var shots_per_second: float = 2.5
 @export var invincibility_duration: float = 1.0
 @export var knockback_strength: float = 160.0
+@export var light_per_shot: float = 8.0
+@export var min_light_scale: float = 0.18
+@export var max_light_scale: float = 0.6
+@export var light_smoothing: float = 10.0
+@export var light_per_kill: float = 20.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _health: Health = $Health
+@onready var _light: PointLight2D = $PointLight2D
+@onready var _light_reserve: LightReserve = $LightReserve
 
 var _shoot_cooldown: float = 0.0
 var _invincibility_left: float = 0.0
@@ -27,6 +34,14 @@ func _ready() -> void:
 	
 func get_health() -> Health:
 	return _health
+	
+	
+func absorb_kill_light() -> void:
+	_light_reserve.restore(light_per_kill)
+	
+	
+func refill_light() -> void:
+	_light_reserve.refill()
 
 
 func _physics_process(delta: float) -> void:
@@ -39,6 +54,7 @@ func _physics_process(delta: float) -> void:
 	_update_animation(direction)
 	_update_shooting(delta)
 	_update_invincibility(delta)
+	_update_light(delta)
 	
 	
 func take_damage(amount: int, hit_direction: Vector2) -> void:
@@ -63,6 +79,8 @@ func _update_shooting(delta: float) -> void:
 	var direction: Vector2 = _get_shoot_direction()
 	if direction.is_zero_approx() or _shoot_cooldown > 0.0:
 		return
+	if not _light_reserve.try_spend(light_per_shot):
+		return
 		
 	_shoot_cooldown = 1.0 / shots_per_second
 	
@@ -76,6 +94,11 @@ func _update_invincibility(delta: float) -> void:
 	
 	var is_faded: bool = fmod(_invincibility_left, BLINK_INTERVAL * 2.0) > BLINK_INTERVAL
 	_sprite.modulate.a = 0.3 if is_faded else 1.0
+	
+	
+func _update_light(delta: float) -> void:
+	var target_scale: float = lerpf(min_light_scale, max_light_scale, _light_reserve.get_ratio())
+	_light.texture_scale = lerpf(_light.texture_scale, target_scale, 1.0 - exp(-light_smoothing * delta))
 	
 	
 func _get_shoot_direction() -> Vector2:

@@ -14,6 +14,8 @@ func _ready() -> void:
 	_dungeon.room_entered.connect(_on_dungeon_room_entered)
 	_player.died.connect(_on_player_died)
 	_hud.track_health(_player.get_health())
+	_dungeon.enemy_killed.connect(_player.absorb_kill_light)
+	_dungeon.room_cleared.connect(_player.refill_light)
 	
 	
 func _on_player_projectile_fired(projectile: Projectile) -> void:

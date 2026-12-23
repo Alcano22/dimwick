@@ -2,6 +2,8 @@ class_name Room
 extends Node2D
 
 signal door_entered(direction: Vector2i)
+signal enemy_killed
+signal cleared
 
 const SIZE: Vector2 = Vector2(240.0, 144.0)
 const DOOR_TRIGGER_OFFSET: float = 8.0
@@ -122,11 +124,13 @@ func activate() -> void:
 		
 func _on_enemy_died() -> void:
 	_enemies_left -= 1
+	enemy_killed.emit()
 	if _enemies_left > 0:
 		return
 		
 	for direction: Vector2i in _door_directions:
 		_walls.erase_cell(DOOR_CELLS[direction])
+	cleared.emit()
 		
 		
 func _get_spawn_cells() -> Array[Vector2i]:

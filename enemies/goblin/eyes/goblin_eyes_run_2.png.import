@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi1tqc3xts2gl"
-path="res://.godot/imported/ui_heart_half.png-ea55a87965a180fca62ad00cdd2da98b.ctex"
+uid="uid://chi24yas73aok"
+path="res://.godot/imported/goblin_eyes_run_2.png-6337131fd0dbe60fba2bebbc89ebf174.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://dungeon_tileset/frames/ui_heart_half.png"
-dest_files=["res://.godot/imported/ui_heart_half.png-ea55a87965a180fca62ad00cdd2da98b.ctex"]
+source_file="res://enemies/goblin/eyes/goblin_eyes_run_2.png"
+dest_files=["res://.godot/imported/goblin_eyes_run_2.png-6337131fd0dbe60fba2bebbc89ebf174.ctex"]
 
 [params]
 
