@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://5j4mhhjilf11" path="res://dungeon_tileset/frames/imp_run_anim_f1.png" id="7_mrx2d"]
 [ext_resource type="Texture2D" uid="uid://dngdhtaxlw2rp" path="res://dungeon_tileset/frames/imp_run_anim_f2.png" id="8_o6vx5"]
 [ext_resource type="Texture2D" uid="uid://bw6033tnkbnbw" path="res://dungeon_tileset/frames/imp_run_anim_f3.png" id="9_n2uxy"]
+[ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="11_2o43l"]
 [ext_resource type="Script" uid="uid://by5y6f2t60w1k" path="res://shared/health.gd" id="18_0ohyh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
@@ -54,17 +55,6 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_q7xho"]
 radius = 5.0
 
-[sub_resource type="Gradient" id="Gradient_q7xho"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_hppps"]
-gradient = SubResource("Gradient_q7xho")
-width = 320
-height = 320
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
 [node name="LightEater" type="CharacterBody2D" unique_id=71593706 groups=["light_eaters"]]
 collision_layer = 4
 collision_mask = 21
@@ -98,5 +88,5 @@ shape = SubResource("CircleShape2D_q7xho")
 position = Vector2(0, -6)
 color = Color(0.8703076, 0.7543485, 0.30626297, 1)
 energy = 0.8
-texture = SubResource("GradientTexture2D_hppps")
+texture = ExtResource("11_2o43l")
 texture_scale = 0.25

@@ -1,38 +1,22 @@
 [gd_scene format=3 uid="uid://dv2g118ct8uq4"]
 
+[ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="1_0owc3"]
 [ext_resource type="Script" uid="uid://c371a2ikm8dt8" path="res://effects/light_mote.gd" id="1_6lsld"]
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mu6ec"]
-light_mode = 1
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_q7xho"]
-light_mode = 1
-
-[sub_resource type="Gradient" id="Gradient_q7xho"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_0khyl"]
-gradient = SubResource("Gradient_q7xho")
-width = 320
-height = 320
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
+[ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="2_et0yf"]
 
 [node name="LightMote" type="Node2D" unique_id=673757900]
-material = SubResource("CanvasItemMaterial_mu6ec")
+material = ExtResource("1_0owc3")
 script = ExtResource("1_6lsld")
 
 [node name="Trail" type="CPUParticles2D" parent="." unique_id=1571462298]
-material = SubResource("CanvasItemMaterial_q7xho")
+material = ExtResource("1_0owc3")
 amount = 12
 lifetime = 0.25
 gravity = Vector2(0, 0)
 color = Color(0.98039216, 0.79607844, 0.24313726, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=70946206]
-position = Vector2(0, -6)
 color = Color(0.8703076, 0.7543485, 0.30626297, 1)
 energy = 0.8
-texture = SubResource("GradientTexture2D_0khyl")
+texture = ExtResource("2_et0yf")
 texture_scale = 0.25

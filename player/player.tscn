@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://kflaa130f3iw" path="res://dungeon_tileset/frames/wizzard_m_run_anim_f2.png" id="8_wodsf"]
 [ext_resource type="Texture2D" uid="uid://bhl45lc1mexvt" path="res://dungeon_tileset/frames/wizzard_m_run_anim_f3.png" id="9_32hag"]
 [ext_resource type="Script" uid="uid://by5y6f2t60w1k" path="res://shared/health.gd" id="11_2ieo8"]
+[ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="11_kb6p2"]
 [ext_resource type="Script" uid="uid://0gnepkkwepjf" path="res://player/player_light.gd" id="11_yllr7"]
 [ext_resource type="Script" uid="uid://ddlxgsf4at4pv" path="res://player/light_reserve.gd" id="12_ebec5"]
 
@@ -54,17 +55,6 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_q7xho"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_mu6ec"]
-gradient = SubResource("Gradient_q7xho")
-width = 320
-height = 320
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
 [node name="Player" type="CharacterBody2D" unique_id=234795936 groups=["player"]]
 collision_layer = 2
 collision_mask = 17
@@ -84,7 +74,7 @@ animation = &"run"
 position = Vector2(0, -6)
 color = Color(1, 0.8509804, 0.627451, 1)
 energy = 1.2
-texture = SubResource("GradientTexture2D_mu6ec")
+texture = ExtResource("11_kb6p2")
 script = ExtResource("11_yllr7")
 
 [node name="Health" type="Node" parent="." unique_id=948408458]
