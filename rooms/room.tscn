@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dmt0qefi201eh" path="res://rooms/layouts/layout_03.tscn" id="5_7ad18"]
 [ext_resource type="PackedScene" uid="uid://fjvs7c8p58e7" path="res://items/item_pickup.tscn" id="6_tvl54"]
 [ext_resource type="PackedScene" uid="uid://li3drw8hpefs" path="res://rooms/candle.tscn" id="7_7ad18"]
+[ext_resource type="PackedScene" uid="uid://bds4evj1ehp5s" path="res://rooms/stage_exit.tscn" id="8_u6bfp"]
 
 [node name="Room" type="Node2D" unique_id=1094528987]
 y_sort_enabled = true
@@ -16,6 +17,7 @@ door_scene = ExtResource("2_ya37f")
 layout_scenes = Array[PackedScene]([ExtResource("3_nacpl"), ExtResource("4_tvl54"), ExtResource("5_7ad18")])
 item_pickup_scene = ExtResource("6_tvl54")
 candle_scene = ExtResource("7_7ad18")
+stage_exit_scene = ExtResource("8_u6bfp")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=771394363]
 offset_left = -40.0

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bds4evj1ehp5s"]
+
+[ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="1_ie2nh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
+radius = 4.0
+
+[node name="StageExit" type="Area2D" unique_id=1114180624]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1167123802]
+shape = SubResource("CircleShape2D_mu6ec")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=312264756]
+color = Color(0.87058824, 0.7529412, 0.30588236, 1)
+energy = 0.8
+texture = ExtResource("1_ie2nh")
+texture_scale = 0.4

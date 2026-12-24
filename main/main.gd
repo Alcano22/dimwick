@@ -8,6 +8,7 @@ const LIGHT_PER_MOTE: float = 3.0
 const MAX_MOTES: int = 8
 const HIT_TRAUMA: float = 0.7
 const KILL_TRAUMA: float = 0.4
+const STAGE_HEAL: int = 2
 
 @export var light_mote_scene: PackedScene
 @export var ember_scene: PackedScene
@@ -33,6 +34,23 @@ func _ready() -> void:
 	_player.damaged.connect(_camera.add_trauma.bind(HIT_TRAUMA))
 	_player.item_picked_up.connect(_hud.show_item)
 	_dungeon.boss_awakened.connect(_hud.track_boss)
+	_dungeon.stage_completed.connect(_on_stage_completed)
+	
+	
+func _on_stage_completed() -> void:
+	_player.set_physics_process(false)
+	await _hud.fade_to(1.0)
+	
+	for node: Node in _projectiles.get_children() + _effects.get_children():
+		node.queue_free()
+	_dungeon.enter_next_stage()
+	_player.global_position = _dungeon.get_start_position()
+	_player.get_health().heal(STAGE_HEAL)
+	_camera.global_position = _player.global_position
+	
+	_hud.show_stage(_dungeon.get_stage())
+	await _hud.fade_to(0.0)
+	_player.set_physics_process(true)
 	
 	
 func _on_player_projectile_fired(projectile: Projectile) -> void:

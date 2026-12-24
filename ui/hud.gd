@@ -1,19 +1,37 @@
 class_name Hud
 extends CanvasLayer
 
+const FADE_DURATION: float = 0.5
+
 @onready var _heart_bar: HeartBar = $MarginContainer/HeartBar
 @onready var _item_label: Label = $ItemLabel
 @onready var _boss_candle: BossCandle = $BossCandle
+@onready var _fade: ColorRect = $Fade
 
 var _item_tween: Tween
 
 
 func _ready() -> void:
 	_item_label.modulate.a = 0.0
+	_fade.modulate.a = 0.0
 	
 	
 func show_item(item: Item) -> void:
-	_item_label.text = "%s\n%s" % [item.display_name, item.description]
+	_show_message("%s\n%s" % [item.display_name, item.description])
+	
+	
+func show_stage(stage: int) -> void:
+	_show_message("Depth %d" % stage)
+	
+	
+func fade_to(alpha: float) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(_fade, "modulate:a", alpha, FADE_DURATION)
+	await tween.finished
+	
+	
+func _show_message(text: String) -> void:
+	_item.label.text = text
 	
 	if _item_tween != null:
 		_item_tween.kill()

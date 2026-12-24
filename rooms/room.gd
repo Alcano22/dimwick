@@ -5,6 +5,7 @@ signal door_entered(direction: Vector2i)
 signal enemy_killed(death_position: Vector2, light: float)
 signal cleared
 signal boss_awakened(boss: Boss)
+signal exit_entered
 
 const SIZE: Vector2 = Vector2(240.0, 144.0)
 const ENTRY_OFFSET: float = 20.0
@@ -35,11 +36,13 @@ const CANDLE_CELLS: Array[Vector2i] = [
 	Vector2i(1, 1), Vector2i(13, 1), Vector2i(1, 7), Vector2i(13, 7)
 ]
 const RELIGHT_DELAY: float = 0.35
+const LADDER_TILE: Vector2i = Vector2i(2, 2)
 
 @export var door_scene: PackedScene
 @export var layout_scenes: Array[PackedScene] = []
 @export var item_pickup_scene: PackedScene
 @export var candle_scene: PackedScene
+@export var stage_exit_scene: PackedScene
 
 @onready var _floor: TileMapLayer = $Floor
 @onready var _walls: TileMapLayer = $Walls
@@ -232,7 +235,28 @@ func _on_enemy_died(enemy: Enemy) -> void:
 		
 	_set_doors_locked(false)
 	cleared.emit()
-	_relight_candles()
+	
+	if enemy is Boss:
+		_complete_boss_room()
+		
+		
+func _complete_boss_room() -> void:
+	await _relight_candles()
+	_open_exit()
+	
+	
+func _open_exit() -> void:
+	var cell: Vector2i = INNER_CELLS.get_center()
+	_floor.set_cell(cell, FLOOR_SOURCE_ID, LADDER_TILE)
+	
+	var stage_exit: Area2D = stage_exit_scene.instantiate()
+	stage_exit.position = _floor.map_to_local(cell)
+	stage_exit.body_entered.connect(_on_exit_body_entered, CONNECT_ONE_SHOT)
+	add_child(stage_exit)
+	
+	
+func _on_exit_body_entered(_body: Node2D) -> void:
+	exit_entered.emit()
 	
 	
 func _relight_candles() -> void:

@@ -59,3 +59,11 @@ texture = ExtResource("8_spcu4")
 position = Vector2(5, -6)
 sprite_frames = ExtResource("9_ff8ar")
 animation = &"rage"
+
+[node name="Fade" type="ColorRect" parent="." unique_id=181566678]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

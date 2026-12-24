@@ -23,6 +23,11 @@ func take_damage(amount: int) -> void:
 		died.emit()
 		
 		
+func heal(amount: int) -> void:
+	_current = mini(_current + amount, max_health)
+	changed.emit(_current, max_health)
+		
+		
 func increase(amount: int) -> void:
 	max_health += amount
 	_current += amount

@@ -5,8 +5,10 @@ signal room_entered(room: Room, direction: Vector2i)
 signal enemy_killed(death_position: Vector2, light: float)
 signal room_cleared
 signal boss_awakened(boss: Boss)
+signal stage_completed
 
 const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
+const MAX_ROOM_COUNT: int = 20
 
 @export var room_scene: PackedScene
 @export var room_count: int = 10
@@ -16,26 +18,50 @@ const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
 @export var min_enemies: int = 2
 @export var max_enemies: int = 4
 @export var items: Array[Item] = []
+@export var extra_rooms_per_stage: int = 2
 
 var _layout: Dictionary[Vector2i, RoomData] = {}
 var _rooms: Dictionary[Vector2i, Room] = {}
 var _current_cell: Vector2i = Vector2i.ZERO
+var _stage: int = 1
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	if dungeon_seed == 0:
+		_rng.randomize()
+	else:
+		_rng.seed = dungeon_seed
+	
+	print("Dungeon seed: %d" % _rng.seed)
+	_build_stage()
+	
+
+func enter_next_stage() -> void:
+	_stage += 1
+	for room: Room in _rooms.values():
+		room.queue_free()
+	_rooms.clear()
+	_current_cell = Vector2i.ZERO
+	_build_stage()
+	
+	
+func get_stage() -> int:
+	return _stage
+	
+	
+func get_start_position() -> Vector2i:
+	return _rooms[Vector2i.ZERO].get_center()
+	
+	
+func _build_stage() -> void:
 	_generate_layout()
 	_spawn_rooms()
 	
 
 func _generate_layout() -> void:
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	if dungeon_seed == 0:
-		rng.randomize()
-	else:
-		rng.seed = dungeon_seed
-		
-	print("Dungeon seed: %d" % rng.seed)
-	_layout = DungeonGenerator.new().generate(room_count, rng)
+	var count: int = mini(room_count + (_stage - 1) * extra_rooms_per_stage, MAX_ROOM_COUNT)
+	_layout = DungeonGenerator.new().generate(count, _rng)
 	
 	
 func _spawn_rooms() -> void:
@@ -49,6 +75,7 @@ func _spawn_rooms() -> void:
 		room.enemy_killed.connect(enemy_killed.emit)
 		room.cleared.connect(room_cleared.emit)
 		room.boss_awakened.connect(boss_awakened.emit)
+		room.exit_entered.connect(stage_completed.emit)
 		
 		for direction: Vector2i in DungeonGenerator.DIRECTIONS:
 			if _layout.has(data.cell + direction):
@@ -57,7 +84,8 @@ func _spawn_rooms() -> void:
 				
 		if data.type == RoomData.Type.NORMAL:
 			room.add_random_layout()
-			room.spawn_enemies(enemy_scenes, randi_range(min_enemies, max_enemies))
+			var extra_enemies: int = _stage - 1
+			room.spawn_enemies(enemy_scenes, randi_range(min_enemies, max_enemies) + extra_enemies)
 			
 		if data.type == RoomData.Type.TREASURE and not items.is_empty():
 			room.spawn_item(items.pick_random())
