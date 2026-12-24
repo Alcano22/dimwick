@@ -147,6 +147,17 @@ func is_lit_by_candle(point: Vector2) -> bool:
 	return false
 	
 	
+func get_closest_lit_candle(point: Vector2) -> Candle:
+	var closest: Candle = null
+	var closest_distance: float = INF
+	for candle: Candle in _candles:
+		var distance: float = candle.global_position.distance_to(point)
+		if candle.is_lit() and distance < closest_distance:
+			closest = candle
+			closest_distance = distance
+	return closest
+	
+	
 func _add_candles() -> void:
 	for cell: Vector2i in CANDLE_CELLS:
 		var candle: Candle = candle_scene.instantiate()

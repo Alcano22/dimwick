@@ -24,6 +24,10 @@ func extinguish() -> void:
 	_set_lit(false)
 	
 	
+func is_lit() -> bool:
+	return _is_lit
+	
+	
 func is_illuminating(point: Vector2) -> bool:
 	var radius: float = _light.texture.get_width() / 2.0 * _light.texture_scale
 	return _is_lit and global_position.distance_to(point) <= radius * LIT_RADIUS_FACTOR
