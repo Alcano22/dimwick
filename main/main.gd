@@ -61,7 +61,7 @@ func _on_player_projectile_fired(projectile: Projectile) -> void:
 func _spawn_ember(at: Vector2, light: float) -> void:
 	var ember: Ember = ember_scene.instantiate()
 	ember.launch(at, _player, light)
-	_projectiles.add_child(ember)
+	_projectiles.add_child.call_deferred(ember)
 	
 	
 func _on_dungeon_room_entered(room: Room, direction: Vector2i) -> void:

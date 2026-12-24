@@ -58,6 +58,10 @@ func get_light() -> PlayerLight:
 	return _light
 	
 	
+func get_stat(stat: StatModifier.Stat) -> float:
+	return _stats.get_value(stat)
+	
+	
 func absorb_light(amount: float) -> void:
 	_light_reserve.restore(amount)
 	_light.kick(ABSORB_KICK)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ck06owr74gvi7"]
+
+[ext_resource type="Script" uid="uid://dmvkoacs0xomr" path="res://items/stat_modifier.gd" id="1_i7qjg"]
+[ext_resource type="Texture2D" uid="uid://cgwmdjx4me654" path="res://items/hot_coals.png" id="1_vm5nj"]
+[ext_resource type="Script" uid="uid://dad2ckoiq3woa" path="res://items/item.gd" id="2_vm5nj"]
+
+[sub_resource type="Resource" id="Resource_yo2qo"]
+script = ExtResource("1_i7qjg")
+stat = 7
+value = 1.0
+metadata/_custom_type_script = "uid://dmvkoacs0xomr"
+
+[resource]
+script = ExtResource("2_vm5nj")
+display_name = "Hot Coals"
+description = "Embers burn your enemies"
+icon = ExtResource("1_vm5nj")
+modifiers = Array[ExtResource("1_i7qjg")]([SubResource("Resource_yo2qo")])
+metadata/_custom_type_script = "uid://dad2ckoiq3woa"

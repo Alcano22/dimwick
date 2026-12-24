@@ -14,16 +14,19 @@ const BOUNCE_MASK: int = 0b100001
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _trail: CPUParticles2D = $Trail
+@onready var _hitbox: Area2D = $Hitbox
 
 var _player: Player
 var _light: float = 0.0
 var _speed: float = 0.0
 var _is_attracted: bool = false
 var _velocity: Vector2 = Vector2.ZERO
+var _damage: int = 0
 
 
 func _ready() -> void:
 	_sprite.animation_finished.connect(queue_free)
+	_hitbox.monitoring = _damage > 0
 	
 	
 func launch(start: Vector2, player: Player, light: float) -> void:
@@ -31,10 +34,13 @@ func launch(start: Vector2, player: Player, light: float) -> void:
 	_player = player
 	_light = light
 	_velocity = Vector2.from_angle(randf() * TAU) * randf_range(min_scatter_speed, max_scatter_speed)
+	_damage = roundi(player.get_stat(StatModifier.Stat.EMBER_DAMAGE))
 	
 	
 func _physics_process(delta: float) -> void:
 	if _velocity.is_zero_approx():
+		if _damage > 0 and not _is_attracted:
+			_burn_enemy()
 		return
 		
 	_velocity = _velocity.move_toward(Vector2.ZERO, scatter_drag * delta)
@@ -49,6 +55,15 @@ func _physics_process(delta: float) -> void:
 	else:
 		var normal: Vector2 = hit["normal"]
 		_velocity = _velocity.bounce(normal)
+		
+		
+func _burn_enemy() -> void:
+	for body: Node2D in _hitbox.get_overlapping_bodies():
+		var enemy: Enemy = body as Enemy
+		if enemy != null:
+			enemy.take_damage(_damage, global_position.direction_to(enemy.global_position))
+			queue_free()
+			return
 	
 	
 func _process(delta: float) -> void:
