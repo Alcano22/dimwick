@@ -34,6 +34,7 @@ const TILE_SIZE: Vector2 = Vector2(16.0, 16.0)
 const CANDLE_CELLS: Array[Vector2i] = [
 	Vector2i(1, 1), Vector2i(13, 1), Vector2i(1, 7), Vector2i(13, 7)
 ]
+const RELIGHT_DELAY: float = 0.35
 
 @export var door_scene: PackedScene
 @export var layout_scenes: Array[PackedScene] = []
@@ -231,6 +232,13 @@ func _on_enemy_died(enemy: Enemy) -> void:
 		
 	_set_doors_locked(false)
 	cleared.emit()
+	_relight_candles()
+	
+	
+func _relight_candles() -> void:
+	for candle: Candle in _candles:
+		await get_tree().create_timer(RELIGHT_DELAY).timeout
+		candle.ignite()
 		
 		
 func _get_spawn_cells() -> Array[Vector2i]:
