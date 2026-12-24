@@ -26,4 +26,4 @@ texture_scale = 0.25
 material = ExtResource("1_0owc3")
 sprite_frames = ExtResource("4_4rus2")
 animation = &"fly"
-autoplay = "burn"
+autoplay = "fly"
