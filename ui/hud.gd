@@ -3,6 +3,7 @@ extends CanvasLayer
 
 @onready var _heart_bar: HeartBar = $MarginContainer/HeartBar
 @onready var _item_label: Label = $ItemLabel
+@onready var _boss_candle: BossCandle = $BossCandle
 
 var _item_tween: Tween
 
@@ -25,3 +26,7 @@ func show_item(item: Item) -> void:
 func track_health(health: Health) -> void:
 	health.changed.connect(_heart_bar.set_health)
 	_heart_bar.set_health(health.get_current(), health.max_health)
+	
+	
+func track_boss(boss: Boss) -> void:
+	_boss_candle.track_boss(boss)

@@ -1,5 +1,5 @@
 class_name Snuffmaw
-extends Enemy
+extends Boss
 
 enum State { CHASE, WINDUP, CHARGE, STUNNED, ROAR }
 
@@ -58,6 +58,7 @@ func _enrage() -> void:
 	_tween_scale(ROAR_SCALE, ROAR_GROW_DURATION)
 	_shake_camera(ROAR_TRAUMA)
 	room.extinguish_candles(global_position, INF)
+	enraged.emit()
 	
 
 func _physics_process(delta: float) -> void:

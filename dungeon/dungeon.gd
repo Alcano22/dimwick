@@ -4,6 +4,7 @@ extends Node2D
 signal room_entered(room: Room, direction: Vector2i)
 signal enemy_killed(death_position: Vector2, light: float)
 signal room_cleared
+signal boss_awakened(boss: Boss)
 
 const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
 
@@ -47,6 +48,7 @@ func _spawn_rooms() -> void:
 		room.door_entered.connect(_on_door_entered)
 		room.enemy_killed.connect(enemy_killed.emit)
 		room.cleared.connect(room_cleared.emit)
+		room.boss_awakened.connect(boss_awakened.emit)
 		
 		for direction: Vector2i in DungeonGenerator.DIRECTIONS:
 			if _layout.has(data.cell + direction):

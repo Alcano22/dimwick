@@ -38,6 +38,10 @@ func get_light_reward() -> float:
 	return light_reward
 	
 	
+func get_health() -> Health:
+	return _health
+	
+	
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = _get_move_direction()
 	var speed_factor: float = 1.0 if _is_in_light() else dark_speed_multiplier

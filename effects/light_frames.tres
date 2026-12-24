@@ -1,6 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bfky4nrscewk0"]
 
 [ext_resource type="Texture2D" uid="uid://4cb3m833upwc" path="res://effects/light_sprites.png" id="1_qox5l"]
+[ext_resource type="Texture2D" uid="uid://drkqyc4roq5nf" path="res://ui/rage_flame.png" id="2_irfm1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nfryk"]
 atlas = ExtResource("1_qox5l")
@@ -74,6 +75,30 @@ region = Rect2(64, 32, 16, 16)
 atlas = ExtResource("1_qox5l")
 region = Rect2(80, 32, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h225"]
+atlas = ExtResource("2_irfm1")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xure"]
+atlas = ExtResource("2_irfm1")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t87o"]
+atlas = ExtResource("2_irfm1")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy4xe"]
+atlas = ExtResource("2_irfm1")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsrjn"]
+atlas = ExtResource("2_irfm1")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjbey"]
+atlas = ExtResource("2_irfm1")
+region = Rect2(120, 0, 24, 24)
+
 [resource]
 animations = [{
 "frames": [{
@@ -143,5 +168,28 @@ animations = [{
 }],
 "loop": 1,
 "name": &"fly",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6h225")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xure")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t87o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy4xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsrjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjbey")
+}],
+"loop": 1,
+"name": &"rage",
 "speed": 12.0
 }]

@@ -4,6 +4,7 @@ extends Node2D
 signal door_entered(direction: Vector2i)
 signal enemy_killed(death_position: Vector2, light: float)
 signal cleared
+signal boss_awakened(boss: Boss)
 
 const SIZE: Vector2 = Vector2(240.0, 144.0)
 const ENTRY_OFFSET: float = 20.0
@@ -48,6 +49,7 @@ var _enemies_left: int = 0
 var _obstacles: TileMapLayer
 var _grid: AStarGrid2D
 var _candles: Array[Candle] = []
+var _boss: Boss
 
 
 func _ready() -> void:
@@ -131,7 +133,7 @@ func spawn_enemies(enemy_scenes: Array[PackedScene], count: int) -> void:
 func spawn_boss(boss_scene: PackedScene) -> void:
 	_build_grid()
 	_add_candles()
-	_add_enemy(boss_scene, INNER_CELLS.get_center())
+	_boss = _add_enemy(boss_scene, INNER_CELLS.get_center()) as Boss
 	
 	
 func extinguish_candles(center: Vector2, radius: float) -> void:
@@ -167,7 +169,7 @@ func _add_candles() -> void:
 		_grid.set_point_solid(cell)
 
 	
-func _add_enemy(enemy_scene: PackedScene, cell: Vector2i) -> void:
+func _add_enemy(enemy_scene: PackedScene, cell: Vector2i) -> Enemy:
 	var enemy: Enemy = enemy_scene.instantiate()
 	enemy.room = self
 	enemy.position = _floor.map_to_local(cell)
@@ -175,6 +177,7 @@ func _add_enemy(enemy_scene: PackedScene, cell: Vector2i) -> void:
 	enemy.died.connect(_on_enemy_died.bind(enemy))
 	_enemies.add_child(enemy)
 	_enemies_left += 1
+	return enemy
 		
 		
 func get_next_waypoint(from: Vector2, to: Vector2) -> Vector2:
@@ -215,6 +218,9 @@ func activate() -> void:
 	
 	for enemy: Node in _enemies.get_children():
 		enemy.process_mode = Node.PROCESS_MODE_INHERIT
+		
+	if _boss != null:
+		boss_awakened.emit(_boss)
 		
 		
 func _on_enemy_died(enemy: Enemy) -> void:

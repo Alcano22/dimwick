@@ -5,6 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://ru431e0roniy" path="res://ui/ui_heart_filled.png" id="3_en2x2"]
 [ext_resource type="Texture2D" uid="uid://dltxngy1xhd0t" path="res://ui/ui_heart_half.png" id="4_1v5rv"]
 [ext_resource type="Texture2D" uid="uid://61rrgpm1abn6" path="res://ui/ui_heart_empty.png" id="5_q43x7"]
+[ext_resource type="Texture2D" uid="uid://3080qumoatyd" path="res://ui/boss_candle_tray.png" id="6_q43x7"]
+[ext_resource type="Texture2D" uid="uid://cgsdda16fot6k" path="res://ui/boss_candle_wax.png" id="7_srpbi"]
+[ext_resource type="Script" uid="uid://r0wu68oc3wu1" path="res://ui/boss_candle.gd" id="8_ff8ar"]
+[ext_resource type="Texture2D" uid="uid://foutx1et56jh" path="res://ui/boss_candle_tip.png" id="8_spcu4"]
+[ext_resource type="SpriteFrames" uid="uid://bfky4nrscewk0" path="res://effects/light_frames.tres" id="9_ff8ar"]
 
 [node name="Hud" type="CanvasLayer" unique_id=718916661]
 script = ExtResource("1_rbyyf")
@@ -34,6 +39,23 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 8
-text = "Moin
-Moin"
 horizontal_alignment = 1
+
+[node name="BossCandle" type="TextureProgressBar" parent="." unique_id=916547625]
+offset_left = 94.0
+offset_top = 162.0
+offset_right = 226.0
+offset_bottom = 202.0
+texture_under = ExtResource("6_q43x7")
+texture_progress = ExtResource("7_srpbi")
+texture_progress_offset = Vector2(6, 2)
+script = ExtResource("8_ff8ar")
+
+[node name="Tip" type="Sprite2D" parent="BossCandle" unique_id=138029576]
+position = Vector2(118, 7)
+texture = ExtResource("8_spcu4")
+
+[node name="Flame" type="AnimatedSprite2D" parent="BossCandle/Tip" unique_id=586240158]
+position = Vector2(5, -6)
+sprite_frames = ExtResource("9_ff8ar")
+animation = &"rage"
