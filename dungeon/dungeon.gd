@@ -11,6 +11,7 @@ const CELL_SIZE: Vector2 = Vector2(320.0, 180.0)
 @export var room_count: int = 10
 @export var dungeon_seed: int = 0
 @export var enemy_scenes: Array[PackedScene] = []
+@export var boss_scene: PackedScene
 @export var min_enemies: int = 2
 @export var max_enemies: int = 4
 @export var items: Array[Item] = []
@@ -58,6 +59,9 @@ func _spawn_rooms() -> void:
 			
 		if data.type == RoomData.Type.TREASURE and not items.is_empty():
 			room.spawn_item(items.pick_random())
+			
+		if data.type == RoomData.Type.BOSS:
+			room.spawn_boss(boss_scene)
 			
 func _get_door_type(from: RoomData.Type, to: RoomData.Type) -> RoomData.Type:
 	for special: RoomData.Type in [RoomData.Type.BOSS, RoomData.Type.TREASURE]:

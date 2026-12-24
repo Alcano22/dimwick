@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://deji2vh258ijq"]
+
+[ext_resource type="Script" uid="uid://o5sdotlfehj" path="res://enemies/snuffmaw/snuffmaw.gd" id="1_wjxou"]
+[ext_resource type="Texture2D" uid="uid://cjacnfqyowciu" path="res://dungeon_tileset/frames/big_demon_idle_anim_f0.png" id="2_frb6m"]
+[ext_resource type="Texture2D" uid="uid://b15ldiqqiqx0l" path="res://dungeon_tileset/frames/big_demon_idle_anim_f1.png" id="3_xsfmb"]
+[ext_resource type="Texture2D" uid="uid://su3xmo4lxwbi" path="res://dungeon_tileset/frames/big_demon_idle_anim_f2.png" id="4_47kbo"]
+[ext_resource type="Texture2D" uid="uid://c7emd6mk62n6r" path="res://dungeon_tileset/frames/big_demon_idle_anim_f3.png" id="5_76dn4"]
+[ext_resource type="Texture2D" uid="uid://b8igpr6j00j2u" path="res://dungeon_tileset/frames/big_demon_run_anim_f0.png" id="6_6x8eg"]
+[ext_resource type="Texture2D" uid="uid://ccj21ijyw8tyx" path="res://dungeon_tileset/frames/big_demon_run_anim_f1.png" id="7_lagax"]
+[ext_resource type="Texture2D" uid="uid://dm5074m84ugf3" path="res://dungeon_tileset/frames/big_demon_run_anim_f2.png" id="8_2u7gk"]
+[ext_resource type="Texture2D" uid="uid://dxuo3qpui7ywg" path="res://dungeon_tileset/frames/big_demon_run_anim_f3.png" id="9_18ee4"]
+[ext_resource type="Script" uid="uid://d12jnxof3l643" path="res://shared/character_sprite.gd" id="10_yt8dx"]
+[ext_resource type="Script" uid="uid://by5y6f2t60w1k" path="res://shared/health.gd" id="20_iue1d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yxi8i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_frb6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xsfmb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_47kbo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_76dn4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_6x8eg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_lagax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2u7gk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_18ee4")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q7xho"]
+radius = 11.0
+
+[node name="Snuffmaw" type="CharacterBody2D" unique_id=71593706]
+collision_layer = 4
+collision_mask = 21
+motion_mode = 1
+script = ExtResource("1_wjxou")
+move_speed = 35.0
+acceleration = 600.0
+knockback_strength = 20.0
+dark_speed_multiplier = 1.2
+light_reward = 60.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=199469065]
+shape = SubResource("CircleShape2D_mu6ec")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009881706]
+position = Vector2(0, -0.8)
+sprite_frames = SubResource("SpriteFrames_yxi8i")
+animation = &"run"
+script = ExtResource("10_yt8dx")
+
+[node name="Health" type="Node" parent="." unique_id=7262013]
+script = ExtResource("20_iue1d")
+max_health = 30
+metadata/_custom_type_script = "uid://by5y6f2t60w1k"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=621864646]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=533285901]
+shape = SubResource("CircleShape2D_q7xho")

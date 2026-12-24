@@ -120,13 +120,22 @@ func spawn_enemies(enemy_scenes: Array[PackedScene], count: int) -> void:
 	cells.shuffle()
 	
 	for cell: Vector2i in cells.slice(0, count):
-		var enemy: Enemy = enemy_scenes.pick_random().instantiate()
-		enemy.room = self
-		enemy.position = _floor.map_to_local(cell)
-		enemy.process_mode = Node.PROCESS_MODE_DISABLED
-		enemy.died.connect(_on_enemy_died.bind(enemy))
-		_enemies.add_child(enemy)
-		_enemies_left += 1
+		_add_enemy(enemy_scenes.pick_random(), cell)
+		
+		
+func spawn_boss(boss_scene: PackedScene) -> void:
+	_build_grid()
+	_add_enemy(boss_scene, INNER_CELLS.get_center())
+	
+	
+func _add_enemy(enemy_scene: PackedScene, cell: Vector2i) -> void:
+	var enemy: Enemy = enemy_scene.instantiate()
+	enemy.room = self
+	enemy.position = _floor.map_to_local(cell)
+	enemy.process_mode = Node.PROCESS_MODE_DISABLED
+	enemy.died.connect(_on_enemy_died.bind(enemy))
+	_enemies.add_child(enemy)
+	_enemies_left += 1
 		
 		
 func get_next_waypoint(from: Vector2, to: Vector2) -> Vector2:
