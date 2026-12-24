@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://5jyi78uyfjhs"]
+
+[ext_resource type="Script" uid="uid://d2o5kiao2c0cl" path="res://ui/banner.gd" id="1_kte8h"]
+[ext_resource type="Texture2D" uid="uid://djrjrcfnddu1y" path="res://ui/banner_backdrop.png" id="1_nnp5i"]
+[ext_resource type="FontFile" uid="uid://dx37vouaduwtr" path="res://ui/fonts/Jacquard12-Regular.ttf" id="2_kte8h"]
+[ext_resource type="FontFile" uid="uid://6gggbyrojwpv" path="res://ui/fonts/Tiny5-Regular.ttf" id="3_pk80j"]
+[ext_resource type="SpriteFrames" uid="uid://bfky4nrscewk0" path="res://effects/light_frames.tres" id="4_fpqrc"]
+
+[node name="Banner" type="Control" unique_id=2131056968]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 50.0
+script = ExtResource("1_kte8h")
+
+[node name="Backdrop" type="TextureRect" parent="." unique_id=401184794]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_nnp5i")
+
+[node name="Reveal" type="Control" parent="." unique_id=88111112]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 25.0
+offset_right = 175.0
+offset_bottom = 50.0
+
+[node name="Title" type="Label" parent="Reveal" unique_id=1316283176]
+layout_mode = 1
+offset_right = 150.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0.99215686, 0.96862745, 0.92941177, 1)
+theme_override_fonts/font = ExtResource("2_kte8h")
+theme_override_font_sizes/font_size = 21
+text = "Hot Coals"
+horizontal_alignment = 1
+
+[node name="Line" type="ColorRect" parent="Reveal" unique_id=1737005199]
+layout_mode = 1
+offset_top = 29.0
+offset_right = 150.0
+offset_bottom = 30.0
+color = Color(0.85490197, 0.30588236, 0.21960784, 1)
+
+[node name="Description" type="Label" parent="Reveal" unique_id=943520951]
+layout_mode = 0
+offset_top = 34.0
+offset_right = 150.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.827451, 0.7490196, 0.6627451, 1)
+theme_override_fonts/font = ExtResource("3_pk80j")
+theme_override_font_sizes/font_size = 8
+text = "Embers burn your enemies"
+horizontal_alignment = 1
+
+[node name="Flame" type="AnimatedSprite2D" parent="." unique_id=869975759]
+position = Vector2(25, 25)
+sprite_frames = ExtResource("4_fpqrc")
+animation = &"burn"

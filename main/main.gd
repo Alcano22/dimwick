@@ -9,6 +9,7 @@ const MAX_MOTES: int = 8
 const HIT_TRAUMA: float = 0.7
 const KILL_TRAUMA: float = 0.4
 const STAGE_HEAL: int = 2
+const STAGE_TITLE_DURATION: float = 1.4
 
 @export var light_mote_scene: PackedScene
 @export var ember_scene: PackedScene
@@ -49,6 +50,7 @@ func _on_stage_completed() -> void:
 	_camera.global_position = _player.global_position
 	
 	_hud.show_stage(_dungeon.get_stage())
+	await get_tree().create_timer(STAGE_TITLE_DURATION).timeout
 	await _hud.fade_to(0.0)
 	_player.set_physics_process(true)
 	

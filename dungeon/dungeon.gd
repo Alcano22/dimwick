@@ -50,7 +50,7 @@ func get_stage() -> int:
 	return _stage
 	
 	
-func get_start_position() -> Vector2i:
+func get_start_position() -> Vector2:
 	return _rooms[Vector2i.ZERO].get_center()
 	
 	

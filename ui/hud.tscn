@@ -5,11 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://ru431e0roniy" path="res://ui/ui_heart_filled.png" id="3_en2x2"]
 [ext_resource type="Texture2D" uid="uid://dltxngy1xhd0t" path="res://ui/ui_heart_half.png" id="4_1v5rv"]
 [ext_resource type="Texture2D" uid="uid://61rrgpm1abn6" path="res://ui/ui_heart_empty.png" id="5_q43x7"]
+[ext_resource type="Script" uid="uid://bubye80c0afc0" path="res://ui/item_bar.gd" id="6_b00kl"]
 [ext_resource type="Texture2D" uid="uid://3080qumoatyd" path="res://ui/boss_candle_tray.png" id="6_q43x7"]
 [ext_resource type="Texture2D" uid="uid://cgsdda16fot6k" path="res://ui/boss_candle_wax.png" id="7_srpbi"]
 [ext_resource type="Script" uid="uid://r0wu68oc3wu1" path="res://ui/boss_candle.gd" id="8_ff8ar"]
 [ext_resource type="Texture2D" uid="uid://foutx1et56jh" path="res://ui/boss_candle_tip.png" id="8_spcu4"]
 [ext_resource type="SpriteFrames" uid="uid://bfky4nrscewk0" path="res://effects/light_frames.tres" id="9_ff8ar"]
+[ext_resource type="PackedScene" uid="uid://5jyi78uyfjhs" path="res://ui/banner.tscn" id="12_so1yu"]
 
 [node name="Hud" type="CanvasLayer" unique_id=718916661]
 script = ExtResource("1_rbyyf")
@@ -29,17 +31,18 @@ full_texture = ExtResource("3_en2x2")
 half_texture = ExtResource("4_1v5rv")
 empty_texture = ExtResource("5_q43x7")
 
-[node name="ItemLabel" type="Label" parent="." unique_id=1803227558]
-anchors_preset = 12
-anchor_top = 1.0
+[node name="ItemBar" type="HBoxContainer" parent="." unique_id=1735037397]
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -27.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
+offset_left = -44.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 20.0
+grow_horizontal = 0
+theme_override_constants/separation = 1
+alignment = 2
+script = ExtResource("6_b00kl")
 
 [node name="BossCandle" type="TextureProgressBar" parent="." unique_id=916547625]
 offset_left = 94.0
@@ -67,3 +70,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Banner" parent="." unique_id=2131056968 instance=ExtResource("12_so1yu")]
+offset_left = 60.0
+offset_top = 108.0
+offset_right = 260.0
+offset_bottom = 158.0
