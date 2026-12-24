@@ -1,7 +1,7 @@
 class_name Snuffmaw
 extends Enemy
 
-enum State { CHASE, WINDUP, CHARGE, STUNNED }
+enum State { CHASE, WINDUP, CHARGE, STUNNED, ROAR }
 
 const SQUASH_SCALE: Vector2 = Vector2(1.25, 0.75)
 const STRETCH_DURATION: float = 0.1
@@ -10,6 +10,10 @@ const REBOUND_SPEED: float = 80.0
 const CRASH_TRAUMA: float = 0.7
 const MIN_CRASH_ANGLE: float = 0.5
 const CANDLE_CHARGE_INTERVAL: int = 2
+const ROAR_SCALE: Vector2 = Vector2(1.3, 1.3)
+const ROAR_GROW_DURATION: float = 0.2
+const ROAR_TRAUMA: float = 1.0
+const ENRAGE_HEALTH_RATIO: float = 0.5
 
 @export var chase_duration: float = 3.0
 @export var windup_duration: float = 0.6
@@ -18,17 +22,39 @@ const CANDLE_CHARGE_INTERVAL: int = 2
 @export var stun_duration: float = 1.2
 @export var snuff_radius: float = 64.0
 @export var candle_charge_duration: float = 2.0
+@export var roar_duration: float = 1.0
+@export var enraged_pace: float = 1.4
 
 var _state: State = State.CHASE
 var _state_left: float = 0.0
 var _charge_direction: Vector2 = Vector2.ZERO
 var _charge_count: int = 0
 var _target_candle: Candle
+var _is_enraged: bool = false
+var _pace: float = 1.0
+var _scale_tween: Tween
 
 
 func _ready() -> void:
 	super()
 	_state_left = chase_duration
+	_health.changed.connect(_on_health_changed)
+	
+	
+func _on_health_changed(current: int, maximum: int) -> void:
+	if not _is_enraged and current <= maximum * ENRAGE_HEALTH_RATIO:
+		_enrage()
+		
+		
+func _enrage() -> void:
+	_is_enraged = true
+	_pace = enraged_pace
+	_state = State.ROAR
+	_state_left = roar_duration
+	
+	_tween_scale(ROAR_SCALE, ROAR_GROW_DURATION)
+	_shake_camera(ROAR_TRAUMA)
+	room.extinguish_candles(global_position, INF)
 	
 
 func _physics_process(delta: float) -> void:
@@ -59,20 +85,23 @@ func _crash(normal: Vector2) -> void:
 	
 	_sprite.scale = SQUASH_SCALE
 	_tween_scale(Vector2.ONE, RECOVER_DURATION)
-	
-	var camera: ShakeCamera = get_viewport().get_camera_2d() as ShakeCamera
-	if camera != null:
-		camera.add_trauma(CRASH_TRAUMA)
+	_shake_camera(CRASH_TRAUMA)
 		
 	room.extinguish_candles(global_position, snuff_radius)
+	
+	
+func _shake_camera(trauma: float) -> void:
+	var camera: ShakeCamera = get_viewport().get_camera_2d() as ShakeCamera
+	if camera != null:
+		camera.add_trauma(trauma)
 
 
 func _enter_next_state() -> void:
 	match _state:
 		State.CHASE:
 			_state = State.WINDUP
-			_state_left = windup_duration
-			_tween_scale(SQUASH_SCALE, windup_duration)
+			_state_left = windup_duration / _pace
+			_tween_scale(SQUASH_SCALE, _state_left)
 			_target_candle = _pick_candle()
 			_sprite.flip_h = _get_charge_goal().x < global_position.x
 		State.WINDUP:
@@ -80,9 +109,10 @@ func _enter_next_state() -> void:
 			_state_left = charge_duration if _target_candle == null else candle_charge_duration
 			_charge_direction = global_position.direction_to(_get_charge_goal())
 			_tween_scale(Vector2.ONE, STRETCH_DURATION)
-		State.CHARGE, State.STUNNED:
+		State.CHARGE, State.STUNNED, State.ROAR:
 			_state = State.CHASE
-			_state_left = chase_duration
+			_state_left = chase_duration / _pace
+			_tween_scale(Vector2.ONE, RECOVER_DURATION)
 			
 
 func _pick_candle() -> Candle:
@@ -98,10 +128,13 @@ func _get_charge_goal() -> Vector2:
 
 func _get_move_direction() -> Vector2:
 	match _state:
-		State.WINDUP, State.STUNNED: return Vector2.ZERO
-		State.CHARGE: 				 return _charge_direction * charge_multiplier
-		_:			  				 return _get_chase_direction()
+		State.WINDUP, State.STUNNED, State.ROAR: return Vector2.ZERO
+		State.CHARGE: 				 			 return _charge_direction * charge_multiplier
+		_:			  				 			 return _get_chase_direction()
 
 
 func _tween_scale(target: Vector2, duration: float) -> void:
-	create_tween().tween_property(_sprite, "scale", target, duration)
+	if _scale_tween != null:
+		_scale_tween.kill()
+	_scale_tween = create_tween()
+	_scale_tween.tween_property(_sprite, "scale", target, duration)

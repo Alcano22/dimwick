@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://dm5074m84ugf3" path="res://dungeon_tileset/frames/big_demon_run_anim_f2.png" id="8_2u7gk"]
 [ext_resource type="Texture2D" uid="uid://dxuo3qpui7ywg" path="res://dungeon_tileset/frames/big_demon_run_anim_f3.png" id="9_18ee4"]
 [ext_resource type="Script" uid="uid://d12jnxof3l643" path="res://shared/character_sprite.gd" id="10_yt8dx"]
+[ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="11_t5gmy"]
+[ext_resource type="Texture2D" uid="uid://bbos58ktg04jb" path="res://enemies/snuffmaw/snuffmaw_eyes.png" id="12_xsfmb"]
 [ext_resource type="Script" uid="uid://by5y6f2t60w1k" path="res://shared/health.gd" id="20_iue1d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
@@ -51,6 +53,75 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_47kbo"]
+atlas = ExtResource("12_xsfmb")
+region = Rect2(0, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76dn4"]
+atlas = ExtResource("12_xsfmb")
+region = Rect2(32, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6x8eg"]
+atlas = ExtResource("12_xsfmb")
+region = Rect2(64, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lagax"]
+atlas = ExtResource("12_xsfmb")
+region = Rect2(96, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2u7gk"]
+atlas = ExtResource("12_xsfmb")
+region = Rect2(0, 36, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18ee4"]
+atlas = ExtResource("12_xsfmb")
+region = Rect2(32, 36, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2knx"]
+atlas = ExtResource("12_xsfmb")
+region = Rect2(64, 36, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkeya"]
+atlas = ExtResource("12_xsfmb")
+region = Rect2(96, 36, 32, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mu6ec"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47kbo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76dn4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6x8eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lagax")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2u7gk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18ee4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2knx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkeya")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_q7xho"]
 radius = 11.0
 
@@ -69,10 +140,16 @@ light_reward = 60.0
 shape = SubResource("CircleShape2D_mu6ec")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009881706]
-position = Vector2(0, -0.8)
+position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_yxi8i")
-animation = &"run"
+animation = &"idle"
 script = ExtResource("10_yt8dx")
+
+[node name="Eyes" type="AnimatedSprite2D" parent="." unique_id=1861654630]
+material = ExtResource("11_t5gmy")
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_mu6ec")
+animation = &"idle"
 
 [node name="Health" type="Node" parent="." unique_id=7262013]
 script = ExtResource("20_iue1d")

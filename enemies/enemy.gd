@@ -89,6 +89,7 @@ func _sync_eyes() -> void:
 	_eyes.animation = _sprite.animation
 	_eyes.frame = _sprite.frame
 	_eyes.flip_h = _sprite.flip_h
+	_eyes.scale = _sprite.scale
 	
 	
 func _update_eye_glow() -> void:
