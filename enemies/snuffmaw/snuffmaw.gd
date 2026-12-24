@@ -14,6 +14,8 @@ const ROAR_SCALE: Vector2 = Vector2(1.3, 1.3)
 const ROAR_GROW_DURATION: float = 0.2
 const ROAR_TRAUMA: float = 1.0
 const ENRAGE_HEALTH_RATIO: float = 0.5
+const EYE_FADE_SPEED: float = 8.0
+const GLOWING_STATES: Array[State] = [State.WINDUP, State.CHARGE, State.ROAR]
 
 @export var chase_duration: float = 3.0
 @export var windup_duration: float = 0.6
@@ -33,6 +35,7 @@ var _target_candle: Candle
 var _is_enraged: bool = false
 var _pace: float = 1.0
 var _scale_tween: Tween
+var _eye_glow: float = 0.0
 
 
 func _ready() -> void:
@@ -61,6 +64,9 @@ func _physics_process(delta: float) -> void:
 	_state_left -= delta
 	if _state_left <= 0.0:
 		_enter_next_state()
+		
+	var target_glow: float = 1.0 if _state in GLOWING_STATES else 0.0
+	_eye_glow = move_toward(_eye_glow, target_glow, EYE_FADE_SPEED * delta)
 	super(delta)
 	
 	if _state != State.CHARGE:
@@ -68,6 +74,11 @@ func _physics_process(delta: float) -> void:
 	var crash_normal: Vector2 = _get_crash_normal()
 	if crash_normal != Vector2.ZERO:
 		_crash(crash_normal)
+		
+		
+func _update_eye_glow() -> void:
+	super()
+	_eyes.modulate.a *= _eye_glow
 		
 
 func _get_crash_normal() -> Vector2:
