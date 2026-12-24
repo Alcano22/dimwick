@@ -3,6 +3,8 @@ extends Area2D
 
 signal shattered(at: Vector2, light: float)
 
+const EMBER_OFFSET: float = 6.0
+
 @export var speed: float = 160.0
 @export var burst_scene: PackedScene
 
@@ -57,5 +59,5 @@ func _shatter() -> void:
 	var burst: Burst = burst_scene.instantiate()
 	burst.position = position + _sprite.position
 	get_parent().add_child(burst)
-	shattered.emit(position, _ember_light)
+	shattered.emit(position - _direction * EMBER_OFFSET, _ember_light)
 	queue_free()
