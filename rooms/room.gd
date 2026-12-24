@@ -6,7 +6,6 @@ signal enemy_killed(death_position: Vector2, light: float)
 signal cleared
 
 const SIZE: Vector2 = Vector2(240.0, 144.0)
-const DOOR_TRIGGER_OFFSET: float = 8.0
 const ENTRY_OFFSET: float = 20.0
 const DOOR_CELLS: Dictionary[Vector2i, Vector2i] = {
 	Vector2i.UP: 	Vector2i(7, 0),
@@ -28,7 +27,6 @@ const DOORWAY_TILES: Dictionary[Vector2i, Vector2i] = {
 	Vector2i.DOWN:  Vector2i(6, 2),
 	Vector2i.LEFT:  Vector2i(4, 2)
 }
-const LOCK_TILE: Vector2i = Vector2i(3, 3)
 const INNER_CELLS: Rect2i = Rect2i(1, 1, 13, 7)
 const MIN_DOOR_DISTANCE: float = 3.5
 const TILE_SIZE: Vector2 = Vector2(16.0, 16.0)
@@ -41,7 +39,7 @@ const TILE_SIZE: Vector2 = Vector2(16.0, 16.0)
 @onready var _walls: TileMapLayer = $Walls
 @onready var _enemies: Node2D = $Enemies
 
-var _door_directions: Array[Vector2i] = []
+var _doors: Array[Door] = []
 var _enemies_left: int = 0
 var _obstacles: TileMapLayer
 var _grid: AStarGrid2D
@@ -50,7 +48,7 @@ var _grid: AStarGrid2D
 func _ready() -> void:
 	_decorate_floor()
 
-func open_door(direction: Vector2i) -> void:
+func open_door(direction: Vector2i, type: RoomData.Type) -> void:
 	var cell: Vector2i = DOOR_CELLS[direction]
 	_walls.erase_cell(cell)
 	_floor.set_cell(cell, FLOOR_SOURCE_ID, DOORWAY_TILES[direction])
@@ -60,10 +58,11 @@ func open_door(direction: Vector2i) -> void:
 	
 	var door: Door = door_scene.instantiate()
 	door.direction = direction
-	door.position = _get_door_position(direction) + Vector2(direction) * DOOR_TRIGGER_OFFSET
+	door.type = type
+	door.position = _get_door_position(direction)
 	door.entered.connect(door_entered.emit)
 	add_child(door)
-	_door_directions.append(direction)
+	_doors.append(door)
 	
 	
 func get_center() -> Vector2:
@@ -202,8 +201,5 @@ func _is_far_from_doors(cell: Vector2i) -> bool:
 	
 	
 func _set_doors_locked(is_locked: bool) -> void:
-	for direction: Vector2i in _door_directions:
-		if is_locked:
-			_walls.set_cell(DOOR_CELLS[direction], FLOOR_SOURCE_ID, LOCK_TILE)
-		else:
-			_walls.erase_cell(DOOR_CELLS[direction])
+	for door: Door in _doors:
+		door.set_locked(is_locked)

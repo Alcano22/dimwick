@@ -49,7 +49,8 @@ func _spawn_rooms() -> void:
 		
 		for direction: Vector2i in DungeonGenerator.DIRECTIONS:
 			if _layout.has(data.cell + direction):
-				room.open_door(direction)
+				var neighbor: RoomData = _layout[data.cell + direction]
+				room.open_door(direction, _get_door_type(data.type, neighbor.type))
 				
 		if data.type == RoomData.Type.NORMAL:
 			room.add_random_layout()
@@ -57,6 +58,12 @@ func _spawn_rooms() -> void:
 			
 		if data.type == RoomData.Type.TREASURE and not items.is_empty():
 			room.spawn_item(items.pick_random())
+			
+func _get_door_type(from: RoomData.Type, to: RoomData.Type) -> RoomData.Type:
+	for special: RoomData.Type in [RoomData.Type.BOSS, RoomData.Type.TREASURE]:
+		if from == special or to == special:
+			return special
+	return RoomData.Type.NORMAL
 				
 				
 func _on_door_entered(direction: Vector2i) -> void:
