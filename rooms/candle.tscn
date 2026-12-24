@@ -25,6 +25,7 @@ material = ExtResource("2_co1wx")
 position = Vector2(0, -16)
 sprite_frames = ExtResource("3_hn7l5")
 animation = &"burn"
+autoplay = "burn"
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1074559613]
 position = Vector2(0, -16)
