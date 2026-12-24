@@ -23,6 +23,9 @@ const ABSORB_KICK: float = 0.04
 @onready var _light: PlayerLight = $PointLight2D
 @onready var _light_reserve: LightReserve = $LightReserve
 @onready var _stats: PlayerStats = $PlayerStats
+@onready var _shot_sound: AudioStreamPlayer = $ShotSound
+@onready var _collect_sound: AudioStreamPlayer = $CollectSound
+@onready var _listener: AudioListener2D = $AudioListener2D
 
 var _shoot_cooldown: float = 0.0
 var _invincibility_left: float = 0.0
@@ -32,6 +35,7 @@ func _ready() -> void:
 	_health.died.connect(died.emit)
 	_stats.changed.connect(_apply_light_stats)
 	_apply_light_stats()
+	_listener.make_current()
 	
 	
 func pick_up(item: Item) -> void:
@@ -57,6 +61,7 @@ func get_light() -> PlayerLight:
 func absorb_light(amount: float) -> void:
 	_light_reserve.restore(amount)
 	_light.kick(ABSORB_KICK)
+	_collect_sound.play()
 	
 	
 func refill_light() -> void:
@@ -99,6 +104,7 @@ func _update_shooting(delta: float) -> void:
 		return
 		
 	_light.kick(SHOT_KICK)
+	_shot_sound.play()
 	
 	var projectile: Projectile = projectile_scene.instantiate()
 	projectile.launch(

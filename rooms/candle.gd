@@ -10,6 +10,7 @@ var _tween: Tween
 
 @onready var _flame: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _light: PointLight2D = $PointLight2D
+@onready var _snuff_sound: AudioStreamPlayer2D = $SnuffSound
 
 
 func _ready() -> void:
@@ -39,6 +40,8 @@ func _set_lit(is_lit: bool) -> void:
 		
 	_is_lit = is_lit
 	_flame.play("burn" if is_lit else "fade")
+	if not is_lit:
+		_snuff_sound.play()
 	
 	if _tween != null:
 		_tween.kill()

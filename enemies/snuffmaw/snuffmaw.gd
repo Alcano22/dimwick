@@ -16,6 +16,7 @@ const ROAR_TRAUMA: float = 1.0
 const ENRAGE_HEALTH_RATIO: float = 0.5
 const EYE_FADE_SPEED: float = 8.0
 const GLOWING_STATES: Array[State] = [State.WINDUP, State.CHARGE, State.ROAR]
+const STEP_FRAME: int = 3
 
 @export var chase_duration: float = 3.0
 @export var windup_duration: float = 0.6
@@ -26,6 +27,8 @@ const GLOWING_STATES: Array[State] = [State.WINDUP, State.CHARGE, State.ROAR]
 @export var candle_charge_duration: float = 2.0
 @export var roar_duration: float = 1.0
 @export var enraged_pace: float = 1.4
+
+@onready var _step_sound: AudioStreamPlayer2D = $StepSound
 
 var _state: State = State.CHASE
 var _state_left: float = 0.0
@@ -42,11 +45,17 @@ func _ready() -> void:
 	super()
 	_state_left = chase_duration
 	_health.changed.connect(_on_health_changed)
+	_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	
 	
 func _on_health_changed(current: int, maximum: int) -> void:
 	if not _is_enraged and current <= maximum * ENRAGE_HEALTH_RATIO:
 		_enrage()
+		
+	
+func _on_sprite_frame_changed() -> void:
+	if _sprite.animation == &"run" and _sprite.frame == STEP_FRAME:
+		_step_sound.play()
 		
 		
 func _enrage() -> void:

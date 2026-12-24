@@ -16,6 +16,12 @@
 [ext_resource type="Script" uid="uid://0gnepkkwepjf" path="res://player/player_light.gd" id="11_yllr7"]
 [ext_resource type="Script" uid="uid://ddlxgsf4at4pv" path="res://player/light_reserve.gd" id="12_ebec5"]
 [ext_resource type="Script" uid="uid://djmm6781nc4xg" path="res://player/player_stats.gd" id="16_32hag"]
+[ext_resource type="AudioStream" uid="uid://b516qtid0s7ju" path="res://player/beam_shot_1.wav" id="17_bjvpn"]
+[ext_resource type="AudioStream" uid="uid://bphmbonxoegtb" path="res://player/ember_collect_1.wav" id="17_c35mf"]
+[ext_resource type="AudioStream" uid="uid://cgo63n017fif1" path="res://player/ember_collect_2.wav" id="18_65viv"]
+[ext_resource type="AudioStream" uid="uid://df27olns0jeo0" path="res://player/beam_shot_2.wav" id="18_s7qer"]
+[ext_resource type="AudioStream" uid="uid://ddlerdxoq5pyg" path="res://player/beam_shot_3.wav" id="19_g4c7l"]
+[ext_resource type="AudioStream" uid="uid://sb0ukceiqt42" path="res://player/ember_collect_3.wav" id="19_x7c3f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
 radius = 6.0
@@ -57,6 +63,20 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_knn7v"]
+random_pitch = 1.0779822
+streams_count = 3
+stream_0/stream = ExtResource("17_bjvpn")
+stream_1/stream = ExtResource("18_s7qer")
+stream_2/stream = ExtResource("19_g4c7l")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mu6ec"]
+random_pitch = 1.0779822
+streams_count = 3
+stream_0/stream = ExtResource("17_c35mf")
+stream_1/stream = ExtResource("18_65viv")
+stream_2/stream = ExtResource("19_x7c3f")
+
 [node name="Player" type="CharacterBody2D" unique_id=234795936 groups=["player"]]
 collision_layer = 2
 collision_mask = 17
@@ -89,3 +109,15 @@ script = ExtResource("12_ebec5")
 
 [node name="PlayerStats" type="Node" parent="." unique_id=290962770]
 script = ExtResource("16_32hag")
+
+[node name="ShotSound" type="AudioStreamPlayer" parent="." unique_id=1824944211]
+stream = SubResource("AudioStreamRandomizer_knn7v")
+volume_db = -12.0
+max_polyphony = 2
+
+[node name="CollectSound" type="AudioStreamPlayer" parent="." unique_id=326101697]
+stream = SubResource("AudioStreamRandomizer_mu6ec")
+volume_db = -14.0
+max_polyphony = 2
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1643768369]

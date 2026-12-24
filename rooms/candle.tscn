@@ -5,9 +5,15 @@
 [ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="2_co1wx"]
 [ext_resource type="SpriteFrames" uid="uid://bfky4nrscewk0" path="res://effects/light_frames.tres" id="3_hn7l5"]
 [ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="4_o7r5c"]
+[ext_resource type="AudioStream" uid="uid://sbxb85l6rdlh" path="res://rooms/candle_snuff.wav" id="6_hn7l5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
 radius = 5.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mu6ec"]
+random_pitch = 1.0779822
+streams_count = 1
+stream_0/stream = ExtResource("6_hn7l5")
 
 [node name="Candle" type="StaticBody2D" unique_id=397380246]
 collision_mask = 0
@@ -33,3 +39,8 @@ color = Color(0.87058824, 0.7529412, 0.30588236, 1)
 energy = 0.8
 texture = ExtResource("4_o7r5c")
 texture_scale = 0.4
+
+[node name="SnuffSound" type="AudioStreamPlayer2D" parent="." unique_id=1843110556]
+stream = SubResource("AudioStreamRandomizer_mu6ec")
+volume_db = -4.0
+max_distance = 400.0

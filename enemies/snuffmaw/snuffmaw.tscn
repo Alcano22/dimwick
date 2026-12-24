@@ -12,6 +12,9 @@
 [ext_resource type="Script" uid="uid://d12jnxof3l643" path="res://shared/character_sprite.gd" id="10_yt8dx"]
 [ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="11_t5gmy"]
 [ext_resource type="Texture2D" uid="uid://bbos58ktg04jb" path="res://enemies/snuffmaw/snuffmaw_eyes.png" id="12_xsfmb"]
+[ext_resource type="AudioStream" uid="uid://cv81ibfc36e0d" path="res://enemies/snuffmaw/snuffmaw_step_1.wav" id="14_6x8eg"]
+[ext_resource type="AudioStream" uid="uid://k6op5ju6uksh" path="res://enemies/snuffmaw/snuffmaw_step_2.wav" id="15_lagax"]
+[ext_resource type="AudioStream" uid="uid://d3vkq43v4wpr7" path="res://enemies/snuffmaw/snuffmaw_step_3.wav" id="16_2u7gk"]
 [ext_resource type="Script" uid="uid://by5y6f2t60w1k" path="res://shared/health.gd" id="20_iue1d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
@@ -125,6 +128,13 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_q7xho"]
 radius = 11.0
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mu6ec"]
+random_pitch = 1.0779822
+streams_count = 3
+stream_0/stream = ExtResource("14_6x8eg")
+stream_1/stream = ExtResource("15_lagax")
+stream_2/stream = ExtResource("16_2u7gk")
+
 [node name="Snuffmaw" type="CharacterBody2D" unique_id=71593706]
 collision_layer = 4
 collision_mask = 21
@@ -162,3 +172,8 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=533285901]
 shape = SubResource("CircleShape2D_q7xho")
+
+[node name="StepSound" type="AudioStreamPlayer2D" parent="." unique_id=1766694512]
+stream = SubResource("AudioStreamRandomizer_mu6ec")
+max_distance = 260.0
+max_polyphony = 2
