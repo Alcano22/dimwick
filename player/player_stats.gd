@@ -11,7 +11,8 @@ signal changed
 	StatModifier.Stat.SHOT_COST: 	  12.0,
 	StatModifier.Stat.MAX_LIGHT: 	  100.0,
 	StatModifier.Stat.LIGHT_RECHARGE: 10.0,
-	StatModifier.Stat.EMBER_DAMAGE:	  0.0
+	StatModifier.Stat.EMBER_DAMAGE:	  0.0,
+	StatModifier.Stat.BOUNCES:		  0.0
 }
 
 var _items: Array[Item] = []

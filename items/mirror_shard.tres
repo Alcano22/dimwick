@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cwlx8t0xtnjh0"]
+
+[ext_resource type="Texture2D" uid="uid://bpiwjva4trji8" path="res://items/mirror_shard.png" id="1_impbh"]
+[ext_resource type="Script" uid="uid://dmvkoacs0xomr" path="res://items/stat_modifier.gd" id="2_j1bpa"]
+[ext_resource type="Script" uid="uid://dad2ckoiq3woa" path="res://items/item.gd" id="3_q88df"]
+
+[sub_resource type="Resource" id="Resource_yo2qo"]
+script = ExtResource("2_j1bpa")
+stat = 8
+value = 2.0
+metadata/_custom_type_script = "uid://dmvkoacs0xomr"
+
+[resource]
+script = ExtResource("3_q88df")
+display_name = "Mirror Shard"
+description = "Beams bounce off walls"
+icon = ExtResource("1_impbh")
+modifiers = Array[ExtResource("2_j1bpa")]([SubResource("Resource_yo2qo")])
+metadata/_custom_type_script = "uid://dad2ckoiq3woa"

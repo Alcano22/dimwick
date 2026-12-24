@@ -116,7 +116,8 @@ func _update_shooting(delta: float) -> void:
 		direction,
 		roundi(_stats.get_value(StatModifier.Stat.DAMAGE)),
 		_stats.get_value(StatModifier.Stat.RANGE),
-		cost * ember_share
+		cost * ember_share,
+		roundi(_stats.get_value(StatModifier.Stat.BOUNCES))
 	)
 	projectile_fired.emit(projectile)
 	
