@@ -1,6 +1,8 @@
 class_name Projectile
 extends Area2D
 
+signal shattered(at: Vector2, light: float)
+
 @export var speed: float = 160.0
 @export var spin_speed: float = 360.0
 @export var burst_scene: PackedScene
@@ -11,6 +13,7 @@ var _direction: Vector2 = Vector2.ZERO
 var _travelled: float = 0.0
 var _max_range: float = 0.0
 var _damage: int = 0
+var _ember_light: float = 0.0
 
 
 func _ready() -> void:
@@ -28,11 +31,12 @@ func _physics_process(delta: float) -> void:
 		_shatter()
 
 
-func launch(start: Vector2, direction: Vector2, damage: int, max_range: float) -> void:
+func launch(start: Vector2, direction: Vector2, damage: int, max_range: float, ember_light: float) -> void:
 	position = start
 	_direction = direction
 	_damage = damage
 	_max_range = max_range
+	_ember_light = ember_light
 	
 
 func _on_body_entered(body: Node2D) -> void:
@@ -50,4 +54,5 @@ func _shatter() -> void:
 	var burst: Burst = burst_scene.instantiate()
 	burst.position = position + _sprite.position
 	get_parent().add_child(burst)
+	shattered.emit(position, _ember_light)
 	queue_free()

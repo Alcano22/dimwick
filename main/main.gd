@@ -10,6 +10,7 @@ const HIT_TRAUMA: float = 0.7
 const KILL_TRAUMA: float = 0.4
 
 @export var light_mote_scene: PackedScene
+@export var ember_scene: PackedScene
 
 @onready var _player: Player = $Player
 @onready var _projectiles: Node2D = $Projectiles
@@ -34,7 +35,14 @@ func _ready() -> void:
 	
 	
 func _on_player_projectile_fired(projectile: Projectile) -> void:
+	projectile.shattered.connect(_spawn_ember)
 	_projectiles.add_child(projectile)
+	
+	
+func _spawn_ember(at: Vector2, light: float) -> void:
+	var ember: Ember = ember_scene.instantiate()
+	ember.launch(at, _player, light)
+	_projectiles.add_child(ember)
 	
 	
 func _on_dungeon_room_entered(room: Room, direction: Vector2i) -> void:

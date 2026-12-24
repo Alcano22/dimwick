@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://21wrev82bbeg"]
+
+[ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="1_ycog1"]
+[ext_resource type="Script" uid="uid://ca4jkbw8wkhgt" path="res://effects/ember.gd" id="2_bn7ns"]
+
+[node name="Ember" type="Node2D" unique_id=618883919]
+material = ExtResource("1_ycog1")
+script = ExtResource("2_bn7ns")

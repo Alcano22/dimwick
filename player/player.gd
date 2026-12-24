@@ -16,6 +16,7 @@ const ABSORB_KICK: float = 0.04
 @export var projectile_scene: PackedScene
 @export var invincibility_duration: float = 1.0
 @export var knockback_strength: float = 160.0
+@export var ember_share: float = 0.5
 
 @onready var _sprite: CharacterSprite = $AnimatedSprite2D
 @onready var _health: Health = $Health
@@ -92,7 +93,8 @@ func _update_shooting(delta: float) -> void:
 		return
 		
 	_shoot_cooldown = 1.0 / _stats.get_value(StatModifier.Stat.FIRE_RATE)
-	if not _light_reserve.try_spend(_stats.get_value(StatModifier.Stat.SHOT_COST)):
+	var cost: float = _stats.get_value(StatModifier.Stat.SHOT_COST)
+	if not _light_reserve.try_spend(cost):
 		_light.kick(EMPTY_KICK)
 		return
 		
@@ -103,7 +105,8 @@ func _update_shooting(delta: float) -> void:
 		global_position,
 		direction,
 		roundi(_stats.get_value(StatModifier.Stat.DAMAGE)),
-		_stats.get_value(StatModifier.Stat.RANGE)
+		_stats.get_value(StatModifier.Stat.RANGE),
+		cost * ember_share
 	)
 	projectile_fired.emit(projectile)
 	
