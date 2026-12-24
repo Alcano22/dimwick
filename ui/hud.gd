@@ -31,7 +31,7 @@ func fade_to(alpha: float) -> void:
 	
 	
 func _show_message(text: String) -> void:
-	_item.label.text = text
+	_item_label.text = text
 	
 	if _item_tween != null:
 		_item_tween.kill()

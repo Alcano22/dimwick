@@ -96,7 +96,7 @@ animation = &"start"
 autoplay = "start"
 
 [node name="PointLight2D" type="PointLight2D" parent="AnimatedSprite2D" unique_id=1768976058]
-position = Vector2(0, -6)
+position = Vector2(-6, 0)
 scale = Vector2(1.5, 0.8)
 color = Color(0.8703076, 0.7543485, 0.30626297, 1)
 energy = 0.8

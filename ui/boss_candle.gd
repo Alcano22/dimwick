@@ -4,7 +4,7 @@ extends TextureProgressBar
 const BURN_DURATION: float = 0.25
 const FADE_DURATION: float = 0.5
 const SMOLDER_DURATION: float = 2.0
-const MIN_MAX_WIDTH: float = 4.0
+const MIN_WAX_WIDTH: float = 4.0
 const FLARE_SCALE: Vector2 = Vector2(2.5, 2.5)
 const FLARE_DURATION: float = 0.8
 
@@ -57,4 +57,4 @@ func _start_raging() -> void:
 		
 func _move_tip(_new_value: float) -> void:
 	var wax_width: float = texture_progress.get_width() * ratio
-	_tip.position.x = texture_progress_offset.x + maxf(wax_width, MIN_MAX_WIDTH)
+	_tip.position.x = texture_progress_offset.x + maxf(wax_width, MIN_WAX_WIDTH)
