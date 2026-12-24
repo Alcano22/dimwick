@@ -2,27 +2,102 @@
 
 [ext_resource type="Script" uid="uid://cvk33ghc804mp" path="res://projectiles/projectile.gd" id="1_wrf7x"]
 [ext_resource type="PackedScene" uid="uid://sqskeg3nkfwu" path="res://effects/burst.tscn" id="2_7nr1q"]
-[ext_resource type="Texture2D" uid="uid://foqivdlhgyrk" path="res://projectiles/bullet_projectile.png" id="2_ighsu"]
+[ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="3_8amdc"]
+[ext_resource type="Texture2D" uid="uid://c7y3r1bxiq7i3" path="res://projectiles/beam.png" id="4_6tl4a"]
 [ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="4_7ypqm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
 radius = 3.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbsic"]
+atlas = ExtResource("4_6tl4a")
+region = Rect2(0, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nht24"]
+atlas = ExtResource("4_6tl4a")
+region = Rect2(32, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wx2b"]
+atlas = ExtResource("4_6tl4a")
+region = Rect2(64, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kifdy"]
+atlas = ExtResource("4_6tl4a")
+region = Rect2(96, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsqe1"]
+atlas = ExtResource("4_6tl4a")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7rbk"]
+atlas = ExtResource("4_6tl4a")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_675ew"]
+atlas = ExtResource("4_6tl4a")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aj1oi"]
+atlas = ExtResource("4_6tl4a")
+region = Rect2(96, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mu6ec"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbsic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nht24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wx2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kifdy")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hsqe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7rbk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_675ew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aj1oi")
+}],
+"loop": 0,
+"name": &"start",
+"speed": 30.0
+}]
+
 [node name="Projectile" type="Area2D" unique_id=1089797636]
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_wrf7x")
+speed = 200.0
 burst_scene = ExtResource("2_7nr1q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1736776751]
 shape = SubResource("CircleShape2D_mu6ec")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=60938917]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=648779956]
+material = ExtResource("3_8amdc")
 position = Vector2(0, -6)
-texture = ExtResource("2_ighsu")
+sprite_frames = SubResource("SpriteFrames_mu6ec")
+animation = &"start"
+autoplay = "start"
 
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1768976058]
+[node name="PointLight2D" type="PointLight2D" parent="AnimatedSprite2D" unique_id=1768976058]
 position = Vector2(0, -6)
+scale = Vector2(1.5, 0.8)
 color = Color(0.8703076, 0.7543485, 0.30626297, 1)
 energy = 0.8
 texture = ExtResource("4_7ypqm")

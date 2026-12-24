@@ -37,7 +37,3 @@ func _process(delta: float) -> void:
 	if global_position.distance_to(goal) < ABSORB_DISTANCE:
 		_target.absorb_light(_light)
 		queue_free()
-		
-		
-func _draw() -> void:
-	draw_circle(Vector2.ZERO, 1.5, Color.LIGHT_YELLOW)

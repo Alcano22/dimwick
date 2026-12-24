@@ -3,6 +3,7 @@
 [ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="1_0owc3"]
 [ext_resource type="Script" uid="uid://c371a2ikm8dt8" path="res://effects/light_mote.gd" id="1_6lsld"]
 [ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="2_et0yf"]
+[ext_resource type="SpriteFrames" uid="uid://bfky4nrscewk0" path="res://effects/light_frames.tres" id="4_4rus2"]
 
 [node name="LightMote" type="Node2D" unique_id=673757900]
 material = ExtResource("1_0owc3")
@@ -20,3 +21,8 @@ color = Color(0.8703076, 0.7543485, 0.30626297, 1)
 energy = 0.8
 texture = ExtResource("2_et0yf")
 texture_scale = 0.25
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=593199850]
+material = ExtResource("1_0owc3")
+sprite_frames = ExtResource("4_4rus2")
+animation = &"fly"

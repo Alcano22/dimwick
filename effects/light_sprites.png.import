@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://foqivdlhgyrk"
-path="res://.godot/imported/bullet_projectile.png-f29d703414517cf202c1bbd96ab57892.ctex"
+uid="uid://4cb3m833upwc"
+path="res://.godot/imported/light_sprites.png-202f391512ffa13bca61356e647e2e2b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://projectiles/bullet_projectile.png"
-dest_files=["res://.godot/imported/bullet_projectile.png-f29d703414517cf202c1bbd96ab57892.ctex"]
+source_file="res://effects/light_sprites.png"
+dest_files=["res://.godot/imported/light_sprites.png-202f391512ffa13bca61356e647e2e2b.ctex"]
 
 [params]
 

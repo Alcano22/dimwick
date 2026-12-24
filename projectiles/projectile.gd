@@ -4,10 +4,9 @@ extends Area2D
 signal shattered(at: Vector2, light: float)
 
 @export var speed: float = 160.0
-@export var spin_speed: float = 360.0
 @export var burst_scene: PackedScene
 
-@onready var _sprite: Sprite2D = $Sprite2D 
+@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D 
 
 var _direction: Vector2 = Vector2.ZERO
 var _travelled: float = 0.0
@@ -18,6 +17,8 @@ var _ember_light: float = 0.0
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	_sprite.rotation = _direction.angle()
+	_sprite.animation_finished.connect(_sprite.play.bind("fly"))
 	
 	
 func _physics_process(delta: float) -> void:
@@ -25,8 +26,6 @@ func _physics_process(delta: float) -> void:
 	position += _direction * step
 	_travelled += step
 
-	_sprite.rotation_degrees += spin_speed * delta
-	
 	if _travelled >= _max_range:
 		_shatter()
 
