@@ -30,10 +30,14 @@ const DOORWAY_TILES: Dictionary[Vector2i, Vector2i] = {
 const INNER_CELLS: Rect2i = Rect2i(1, 1, 13, 7)
 const MIN_DOOR_DISTANCE: float = 3.5
 const TILE_SIZE: Vector2 = Vector2(16.0, 16.0)
+const CANDLE_CELLS: Array[Vector2i] = [
+	Vector2i(1, 1), Vector2i(13, 1), Vector2i(1, 7), Vector2i(13, 7)
+]
 
 @export var door_scene: PackedScene
 @export var layout_scenes: Array[PackedScene] = []
 @export var item_pickup_scene: PackedScene
+@export var candle_scene: PackedScene
 
 @onready var _floor: TileMapLayer = $Floor
 @onready var _walls: TileMapLayer = $Walls
@@ -43,6 +47,7 @@ var _doors: Array[Door] = []
 var _enemies_left: int = 0
 var _obstacles: TileMapLayer
 var _grid: AStarGrid2D
+var _candles: Array[Candle] = []
 
 
 func _ready() -> void:
@@ -125,8 +130,31 @@ func spawn_enemies(enemy_scenes: Array[PackedScene], count: int) -> void:
 		
 func spawn_boss(boss_scene: PackedScene) -> void:
 	_build_grid()
+	_add_candles()
 	_add_enemy(boss_scene, INNER_CELLS.get_center())
 	
+	
+func extinguish_candles(center: Vector2, radius: float) -> void:
+	for candle: Candle in _candles:
+		if candle.global_position.distance_to(center) <= radius:
+			candle.extinguish()
+			
+			
+func is_lit_by_candle(point: Vector2) -> bool:
+	for candle: Candle in _candles:
+		if candle.is_illuminating(point):
+			return true
+	return false
+	
+	
+func _add_candles() -> void:
+	for cell: Vector2i in CANDLE_CELLS:
+		var candle: Candle = candle_scene.instantiate()
+		candle.position = _floor.map_to_local(cell)
+		add_child(candle)
+		_candles.append(candle)
+		_grid.set_point_solid(cell)
+
 	
 func _add_enemy(enemy_scene: PackedScene, cell: Vector2i) -> void:
 	var enemy: Enemy = enemy_scene.instantiate()

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://li3drw8hpefs"]
+
+[ext_resource type="Script" uid="uid://daehf5yj1yn1i" path="res://rooms/candle.gd" id="1_co1wx"]
+[ext_resource type="Texture2D" uid="uid://cdyjscgqb87jl" path="res://rooms/candle.png" id="1_ds528"]
+[ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="2_co1wx"]
+[ext_resource type="SpriteFrames" uid="uid://bfky4nrscewk0" path="res://effects/light_frames.tres" id="3_hn7l5"]
+[ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="4_o7r5c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mu6ec"]
+radius = 5.0
+
+[node name="Candle" type="StaticBody2D" unique_id=397380246]
+collision_mask = 0
+script = ExtResource("1_co1wx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1330711347]
+shape = SubResource("CircleShape2D_mu6ec")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=397097437]
+position = Vector2(0, -8)
+texture = ExtResource("1_ds528")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2061337570]
+material = ExtResource("2_co1wx")
+position = Vector2(0, -16)
+sprite_frames = ExtResource("3_hn7l5")
+animation = &"burn"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1074559613]
+position = Vector2(0, -16)
+color = Color(0.87058824, 0.7529412, 0.30588236, 1)
+energy = 0.8
+texture = ExtResource("4_o7r5c")
+texture_scale = 0.4

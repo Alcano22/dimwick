@@ -62,7 +62,7 @@ script = ExtResource("1_wjxou")
 move_speed = 35.0
 acceleration = 600.0
 knockback_strength = 20.0
-dark_speed_multiplier = 1.2
+dark_speed_multiplier = 1.5
 light_reward = 60.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=199469065]

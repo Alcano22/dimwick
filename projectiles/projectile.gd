@@ -42,6 +42,10 @@ func _on_body_entered(body: Node2D) -> void:
 	var enemy: Enemy = body as Enemy
 	if enemy != null:
 		enemy.take_damage(_damage, _direction)
+		
+	var candle: Candle = body as Candle
+	if candle != null:
+		candle.ignite()
 	
 	_shatter()
 

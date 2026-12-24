@@ -15,6 +15,7 @@ const MIN_CRASH_ANGLE: float = 0.5
 @export var charge_duration: float = 0.7
 @export var charge_multiplier: float = 4.0
 @export var stun_duration: float = 1.2
+@export var snuff_radius: float = 64.0
 
 var _state: State = State.CHASE
 var _state_left: float = 0.0
@@ -51,6 +52,8 @@ func _crash() -> void:
 	var camera: ShakeCamera = get_viewport().get_camera_2d() as ShakeCamera
 	if camera != null:
 		camera.add_trauma(CRASH_TRAUMA)
+		
+	room.extinguish_candles(global_position, snuff_radius)
 
 
 func _enter_next_state() -> void:

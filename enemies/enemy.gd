@@ -40,7 +40,7 @@ func get_light_reward() -> float:
 	
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = _get_move_direction()
-	var speed_factor: float = 1.0 if _target.get_light().is_illuminating(global_position) else dark_speed_multiplier
+	var speed_factor: float = 1.0 if _is_in_light() else dark_speed_multiplier
 	
 	velocity = velocity.move_toward(direction * move_speed * speed_factor, acceleration * delta)
 	move_and_slide()
@@ -50,6 +50,10 @@ func _physics_process(delta: float) -> void:
 	_sprite.speed_scale = speed_factor
 	_update_eye_glow()
 	_deal_contact_damage()
+	
+	
+func _is_in_light() -> bool:
+	return _target.get_light().is_illuminating(global_position) or room.is_lit_by_candle(global_position)
 	
 	
 func _deal_contact_damage() -> void:
