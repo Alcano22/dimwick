@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://8luohjcvee3d"]
+
+[ext_resource type="FontFile" uid="uid://6gggbyrojwpv" path="res://ui/fonts/Tiny5-Regular.ttf" id="1_4qvaq"]
+[ext_resource type="Script" uid="uid://dqdnmnsu86jst" path="res://debug/debug_console.gd" id="1_78uyk"]
+
+[node name="DebugConsole" type="CanvasLayer" unique_id=321221187]
+process_mode = 3
+layer = 100
+script = ExtResource("1_78uyk")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1189430447]
+offset_right = 320.0
+offset_bottom = 100.0
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="Log" type="RichTextLabel" parent="." unique_id=888100766]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 316.0
+offset_bottom = 74.0
+theme_override_fonts/normal_font = ExtResource("1_4qvaq")
+theme_override_font_sizes/normal_font_size = 8
+scroll_following = true
+
+[node name="Input" type="LineEdit" parent="." unique_id=832634129]
+offset_left = 4.0
+offset_top = 77.0
+offset_right = 316.0
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("1_4qvaq")
+theme_override_font_sizes/font_size = 8
+keep_editing_on_text_submit = true
