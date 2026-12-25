@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cghy1gj1qakc"]
+
+[ext_resource type="Script" uid="uid://c0gq0xx830ymg" path="res://companions/firefly/firefly.gd" id="1_a61uo"]
+[ext_resource type="Material" uid="uid://dylwrq7hdbf2n" path="res://shared/unshaded.tres" id="1_qulso"]
+[ext_resource type="Texture2D" uid="uid://bd8m5lfywndch" path="res://companions/firefly/firefly.png" id="2_a61uo"]
+[ext_resource type="Texture2D" uid="uid://6rng0kqev2oc" path="res://shared/light_texture.tres" id="3_m51nl"]
+[ext_resource type="Script" uid="uid://btcufkc3fshwv" path="res://shared/light_source.gd" id="4_p26u0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_suahn"]
+atlas = ExtResource("2_a61uo")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nj81q"]
+atlas = ExtResource("2_a61uo")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kab4s"]
+atlas = ExtResource("2_a61uo")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2hvu"]
+atlas = ExtResource("2_a61uo")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mu6ec"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_suahn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nj81q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kab4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2hvu")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 16.0
+}]
+
+[node name="Firefly" type="Node2D" unique_id=1029176843]
+z_index = 1
+script = ExtResource("1_a61uo")
+
+[node name="Body" type="Node2D" parent="." unique_id=1023774855]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Body" unique_id=1235056502]
+material = ExtResource("1_qulso")
+sprite_frames = SubResource("SpriteFrames_mu6ec")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="LightSource" type="PointLight2D" parent="Body" unique_id=1914292490]
+color = Color(0.78431374, 0.9098039, 0.41568628, 1)
+energy = 0.9
+texture = ExtResource("3_m51nl")
+texture_scale = 0.3
+script = ExtResource("4_p26u0")
+metadata/_custom_type_script = "uid://btcufkc3fshwv"
