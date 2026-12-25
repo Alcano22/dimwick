@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://deji2vh258ijq" path="res://enemies/snuffmaw/snuffmaw.tscn" id="8_n3o0a"]
 [ext_resource type="Resource" uid="uid://ck06owr74gvi7" path="res://items/hot_coals.tres" id="10_na0o7"]
 [ext_resource type="Resource" uid="uid://cwlx8t0xtnjh0" path="res://items/mirror_shard.tres" id="11_73k8k"]
+[ext_resource type="PackedScene" uid="uid://8luohjcvee3d" path="res://debug/debug_console.tscn" id="15_n3o0a"]
+[ext_resource type="Script" uid="uid://ci780sumjql2t" path="res://debug/debug_commands.gd" id="16_s758e"]
 
 [node name="Main" type="Node2D" unique_id=2042484348]
 y_sort_enabled = true
@@ -46,3 +48,12 @@ z_index = 1
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=100537068]
 
 [node name="Hud" parent="." unique_id=718916661 instance=ExtResource("6_kfbq2")]
+
+[node name="DebugConsole" parent="." unique_id=321221187 instance=ExtResource("15_n3o0a")]
+
+[node name="DebugCommands" type="Node" parent="." unique_id=1848064191 node_paths=PackedStringArray("console", "player", "dungeon")]
+script = ExtResource("16_s758e")
+console = NodePath("../DebugConsole")
+player = NodePath("../Player")
+dungeon = NodePath("../Dungeon")
+metadata/_custom_type_script = "uid://ci780sumjql2t"

@@ -7,6 +7,7 @@ signal changed(current: int, maximum: int)
 @export var max_health: int = 3
 
 var _current: int = 0
+var is_invulnerable: bool = false
 
 
 func _ready() -> void:
@@ -14,7 +15,7 @@ func _ready() -> void:
 	
 	
 func take_damage(amount: int) -> void:
-	if _current <= 0:
+	if _current <= 0 or is_invulnerable:
 		return
 		
 	_current = maxi(_current - amount, 0)

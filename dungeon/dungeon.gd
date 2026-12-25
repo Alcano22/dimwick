@@ -54,6 +54,23 @@ func get_start_position() -> Vector2:
 	return _rooms[Vector2i.ZERO].get_center()
 	
 	
+func get_current_room() -> Room:
+	return _rooms[_current_cell]
+	
+	
+func get_current_room_type() -> RoomData.Type:
+	return _layout[_current_cell].type
+	
+	
+func teleport_to(type: RoomData.Type) -> bool:
+	for data: RoomData in _layout.values():
+		if data.type == type:
+			_current_cell = data.cell
+			room_entered.emit(_rooms[_current_cell], Vector2i.UP)
+			return true
+	return false
+	
+	
 func _build_stage() -> void:
 	_generate_layout()
 	_spawn_rooms()

@@ -134,6 +134,11 @@ func spawn_enemies(enemy_scenes: Array[PackedScene], count: int) -> void:
 		_add_enemy(enemy_scenes.pick_random(), cell)
 		
 		
+func damage_enemies(amount: int) -> void:
+	for enemy: Enemy in _enemies.get_children():
+		enemy.take_damage(amount, Vector2.ZERO)
+		
+		
 func spawn_boss(boss_scene: PackedScene) -> void:
 	_build_grid()
 	_add_candles()
