@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://esqcl6xnh0oo"]
+
+[ext_resource type="Script" uid="uid://dkukr2q64f08k" path="res://ui/minimap.gd" id="1_7p2yb"]
+[ext_resource type="Texture2D" uid="uid://6awi52m4secd" path="res://ui/minimap_rooms.png" id="2_auusx"]
+
+[node name="Minimap" type="Control" unique_id=1539430459]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 71.0
+offset_bottom = 41.0
+mouse_filter = 2
+script = ExtResource("1_7p2yb")
+tile_texture = ExtResource("2_auusx")
+
+[node name="Tiles" type="Node2D" parent="." unique_id=1056563767]
