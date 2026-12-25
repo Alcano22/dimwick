@@ -6,6 +6,7 @@ signal died
 const FLASH_COLOR: Color = Color(4.0, 4.0, 4.0)
 const FLASH_DURATION: float = 0.15
 const EYE_FADE_END: float = 0.4
+const GROUP: StringName = &"enemies"
 
 @export var move_speed: float = 45.0
 @export var acceleration: float = 400.0
@@ -24,6 +25,7 @@ var room: Room
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_target = get_tree().get_first_node_in_group("player")
 	_health.died.connect(_on_health_died)
 	_sync_eyes()
@@ -42,6 +44,15 @@ func get_health() -> Health:
 	return _health
 	
 	
+func is_weakened_by_light() -> bool:
+	return dark_speed_multiplier > 1.0
+	
+	
+func get_height() -> float:
+	var frame: Texture2D = _sprite.sprite_frames.get_frame_texture(_sprite.animation, _sprite.frame)
+	return frame.get_height() / 2.0 * _sprite.scale.y - _sprite.position.y
+	
+	
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = _get_move_direction()
 	var speed_factor: float = 1.0 if _is_in_light() else dark_speed_multiplier
@@ -57,7 +68,10 @@ func _physics_process(delta: float) -> void:
 	
 	
 func _is_in_light() -> bool:
-	return _target.get_light().is_illuminating(global_position) or room.is_lit_by_candle(global_position)
+	for light: LightSource in get_tree().get_nodes_in_group(LightSource.GROUP):
+		if light.is_illuminating(global_position):
+			return true
+	return room.is_lit_by_candle(global_position)
 	
 	
 func _deal_contact_damage() -> void:
@@ -100,7 +114,9 @@ func _update_eye_glow() -> void:
 	if _eyes == null:
 		return
 	
-	var strength: float = _target.get_light().get_strength(_eyes.global_position)
+	var strength: float = 0.0
+	for light: LightSource in get_tree().get_nodes_in_group(LightSource.GROUP):
+		strength = maxf(strength, light.get_strength(_eyes.global_position))
 	_eyes.modulate.a = 1.0 - smoothstep(0.0, EYE_FADE_END, strength)
 		
 		
