@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c1fm5g4yjfonf"]
+
+[ext_resource type="PackedScene" uid="uid://cghy1gj1qakc" path="res://companions/firefly/firefly.tscn" id="1_nml7f"]
+[ext_resource type="Script" uid="uid://dmvkoacs0xomr" path="res://items/stat_modifier.gd" id="2_nml7f"]
+[ext_resource type="Texture2D" uid="uid://bd4auu6f2htpy" path="res://items/firefly_jar.png" id="2_yvryr"]
+[ext_resource type="Script" uid="uid://dad2ckoiq3woa" path="res://items/item.gd" id="3_yvryr"]
+
+[resource]
+script = ExtResource("3_yvryr")
+display_name = "Firefly Jar"
+description = "A little light hunts with you"
+icon = ExtResource("2_yvryr")
+companion_scene = ExtResource("1_nml7f")
+metadata/_custom_type_script = "uid://dad2ckoiq3woa"

@@ -38,6 +38,7 @@ func _ready() -> void:
 	_dungeon.stage_completed.connect(_on_stage_completed)
 	_hud.show_map(_dungeon.get_layout(), _dungeon.get_current_cell())
 	_dungeon.room_cleared.connect(_hud.set_map_lit.bind(true))
+	_player.item_picked_up.connect(_spawn_companion)
 	
 	
 func _on_stage_completed() -> void:
@@ -67,6 +68,15 @@ func _spawn_ember(at: Vector2, light: float) -> void:
 	var ember: Ember = ember_scene.instantiate()
 	ember.launch(at, _player, light)
 	_projectiles.add_child.call_deferred(ember)
+	
+	
+func _spawn_companion(item: Item) -> void:
+	if item.companion_scene == null:
+		return
+		
+	var companion: Node2D = item.companion_scene.instantiate()
+	companion.position = _player.position
+	add_child.call_deferred(companion)
 	
 	
 func _on_dungeon_room_entered(room: Room, direction: Vector2i) -> void:
