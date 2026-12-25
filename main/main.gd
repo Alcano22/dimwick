@@ -36,6 +36,8 @@ func _ready() -> void:
 	_player.item_picked_up.connect(_hud.show_item)
 	_dungeon.boss_awakened.connect(_hud.track_boss)
 	_dungeon.stage_completed.connect(_on_stage_completed)
+	_hud.show_map(_dungeon.get_layout(), _dungeon.get_current_cell())
+	_dungeon.room_cleared.connect(_hud.set_map_lit.bind(true))
 	
 	
 func _on_stage_completed() -> void:
@@ -45,6 +47,7 @@ func _on_stage_completed() -> void:
 	for node: Node in _projectiles.get_children() + _effects.get_children():
 		node.queue_free()
 	_dungeon.enter_next_stage()
+	_hud.show_map(_dungeon.get_layout(), _dungeon.get_current_cell())
 	_player.global_position = _dungeon.get_start_position()
 	_player.get_health().heal(STAGE_HEAL)
 	_camera.global_position = _player.global_position
@@ -74,6 +77,9 @@ func _on_dungeon_room_entered(room: Room, direction: Vector2i) -> void:
 	_player.global_position = room.get_entry_position(direction)
 	
 	_fade_ambient(LIT_COLOR if room.is_safe() else DARK_COLOR)
+	
+	_hud.enter_map_room(_dungeon.get_current_cell())
+	_hud.set_map_lit(room.is_safe())
 	
 	var tween: Tween = create_tween()
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

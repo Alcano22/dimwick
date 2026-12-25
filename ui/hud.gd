@@ -8,6 +8,7 @@ const FADE_DURATION: float = 0.5
 @onready var _fade: ColorRect = $Fade
 @onready var _item_bar: ItemBar = $ItemBar
 @onready var _banner: Banner = $Banner
+@onready var _minimap: Minimap = $Minimap
 
 
 func _ready() -> void:
@@ -36,3 +37,15 @@ func track_health(health: Health) -> void:
 	
 func track_boss(boss: Boss) -> void:
 	_boss_candle.track_boss(boss)
+	
+	
+func show_map(layout: Dictionary[Vector2i, RoomData], start_cell: Vector2i) -> void:
+	_minimap.show_layout(layout, start_cell)
+	
+	
+func enter_map_room(cell: Vector2i) -> void:
+	_minimap.enter_room(cell)
+	
+	
+func set_map_lit(is_lit: bool) -> void:
+	_minimap.set_lit(is_lit)

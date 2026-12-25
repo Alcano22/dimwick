@@ -62,6 +62,14 @@ func get_current_room_type() -> RoomData.Type:
 	return _layout[_current_cell].type
 	
 	
+func get_layout() -> Dictionary[Vector2i, RoomData]:
+	return _layout
+	
+	
+func get_current_cell() -> Vector2i:
+	return _current_cell
+	
+	
 func teleport_to(type: RoomData.Type) -> bool:
 	for data: RoomData in _layout.values():
 		if data.type == type:
